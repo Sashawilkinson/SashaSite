@@ -1,0 +1,57 @@
+h1 {
+    color:#b30303ff;
+    font-size:100px;
+    font-family: 'Space Mono', monospace, Courier;
+    max-width: 50% ;
+    grid-column: 1/-1;
+
+}
+
+h2{
+    color:rgb(205, 180, 180);
+    font-size:24px;
+    font-family: 'Space Mono', monospace, Courier;
+    max-width: 60%;
+}
+h3{
+    color:rgb(138, 106, 106);
+    font-size:24px;
+    font-family: 'Space Mono', monospace, Courier;
+    max-width: 75%;
+
+}
+p{
+    color:rgb(238, 228, 228);
+    font-size:14px;
+    font-family: 'Space Mono', monospace, Courier;
+    max-width: 75%;
+
+}
+body{
+    background-color:rgb(65, 39, 39);
+    margin-left: 10%;
+    margin-right: 10%;
+    display:   grid;
+  grid-template-columns: 200px 1fr;
+}
+
+.vertical {
+writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 50px;
+  letter-spacing: 10px;
+  font-style: bold;
+}
+
+
+
+a {
+  color: rgb(84, 76, 76);
+  font-style: underline;
+    font-size:24px;
+    font-family: 'Space Mono', monospace, Courier;
+    max-width: 60%;
+    font-style:underline;
+    margin-right: 50px;
+
+}
