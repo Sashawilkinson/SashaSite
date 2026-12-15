@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work page prototype</title>
+<meta name="claude:search" content="An interactive prototype of a personal portfolio work page. Visitors pick a role lens (community builder, designer and marketer, educator, learner and researcher) or follow one red thread through the whole story, opening expandable story cards. Dotted-grid paper, monospace and pixel type, deep red ink and an olive banner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#1b1a17);--dot:light-dark(#c9c6bd,#3b3933);
+--ink:light-dark(#8a1c12,#ee8a7c);--text:light-dark(#2b1d1a,#ece4dc);--soft:light-dark(#6d5f5a,#b3a69e);
+--olive:#3e443a;--sage:#b6c2a4;--chip:light-dark(#a39b9a,#5a5452);--chipink:light-dark(#7e1a12,#ffd9d2);
+--card:light-dark(#ffffffd9,#25231fe6);--line:light-dark(#8a1c12,#c45a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.6 "Space Mono",ui-monospace,Menlo,monospace;overflow-x:clip;
+background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:22px 22px}
+a{color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:14px}
+nav a{text-decoration:none;margin-left:18px}nav a[aria-current]{text-decoration:underline wavy;text-underline-offset:5px}
+header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 28px;padding:10px 0 26px}
+#star{width:clamp(90px,14vw,150px);height:auto;color:var(--text)}
+h1{font:700 clamp(64px,13vw,150px)/.9 "Space Mono",monospace;margin:0;color:var(--text);letter-spacing:-.04em}
+.lede{grid-column:1/-1;max-width:62ch;margin:6px 0 0;font-size:16px}
+.lede b{color:var(--ink)}
+/* banner lens */
+.band{background:var(--olive);color:var(--sage)}
+.lens{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:22px 0}
+.lens h2{font:700 clamp(26px,4vw,40px)/1.05 "Pixelify Sans",monospace;margin:0;white-space:nowrap}
+#as{color:#f3e9c9;border-bottom:3px solid #f3e9c9;padding:0 4px;display:inline-block;min-width:3ch}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles button,.view button{background:transparent;border:1.5px solid var(--sage);color:var(--sage);padding:9px 14px;min-height:44px;border-radius:3px;font-size:14px}
+.roles button[aria-pressed=true],.view button[aria-pressed=true]{background:var(--sage);color:var(--olive);font-weight:700}
+.roles button:hover,.view button:hover{background:#ffffff1a}
+.view{display:flex;gap:6px;margin-left:auto}
+/* chapters */
+#chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;padding:34px 0 10px}
+.col{padding:0 22px 30px;border-left:3px solid var(--line);transition:opacity .3s}
+.col:first-child{border-left:0;padding-left:0}
+.col h3{font:700 clamp(26px,3vw,34px)/1.1 "Pixelify Sans",monospace;color:var(--ink);margin:0 0 10px}
+.where{font:400 clamp(28px,3.2vw,40px)/1.1 "Space Mono",monospace;color:var(--ink);margin:4px 0 12px}
+.soul{font-style:italic;color:var(--soft);margin:0 0 14px;font-size:14.5px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.stat{border:1.5px solid var(--ink);color:var(--ink);padding:3px 8px;font-size:13px;border-radius:2px;background:var(--card)}
+.card{margin:0 0 10px}
+.card>button{display:block;width:100%;text-align:left;background:var(--chip);color:var(--chipink);border:0;border-radius:4px;padding:12px 14px;min-height:44px;transition:transform .2s,box-shadow .2s}
+.card>button:hover{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink)}
+.card .t{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:700;line-height:1.3}
+.card .t i{font-style:normal;transition:transform .25s}
+.card .when{display:block;font-size:12.5px;font-weight:400;opacity:.85;margin-top:2px}
+.card .tease{display:block;font-size:13.5px;font-weight:400;line-height:1.45;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s,margin .3s}
+.card>button:hover .tease,.card>button:focus-visible .tease{max-height:6em;opacity:1;margin-top:6px}
+.card[data-open] .tease{display:none}
+.card[data-open] .t i{transform:rotate(45deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.card[data-open] .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.body p{margin:12px 2px 0;font-size:14.5px;line-height:1.65}
+.body p:last-child{margin-bottom:8px}
+.body .big{font:700 22px/1.25 "Pixelify Sans",monospace;color:var(--ink)}
+.tbd{border:1.5px dashed var(--soft);color:var(--soft);padding:10px 12px;font-size:13.5px;border-radius:4px;background:var(--card)}
+.tbd b{color:var(--ink)}
+.dim{opacity:.28}
+#chapters.solo{grid-template-columns:minmax(0,1fr)}
+#chapters.solo .col{border-left:0;padding-left:0;max-width:760px}
+#chapters.solo .col:not(.on){display:none}
+/* thread */
+#thread{position:relative;padding:40px 0 20px;max-width:900px;margin:0 auto}
+#thread::before{content:"";position:absolute;left:50%;top:40px;bottom:20px;width:3px;margin-left:-1.5px;background:var(--line)}
+.node{position:relative;width:calc(50% - 34px);margin:0 0 22px;transition:opacity .3s}
+.node:nth-child(odd){margin-right:auto}.node:nth-child(even){margin-left:auto}
+.node::before{content:"";position:absolute;top:18px;width:14px;height:14px;border:3px solid var(--line);background:var(--bg);transform:rotate(45deg)}
+.node:nth-child(odd)::before{right:-43px}.node:nth-child(even)::before{left:-43px}
+.node .tag{font:700 13px/1 "Pixelify Sans",monospace;color:var(--ink);display:block;margin:0 0 6px}
+.pivot{position:relative;z-index:1;clear:both;text-align:center;margin:6px auto 28px;max-width:440px;background:var(--bg);font-style:italic;color:var(--ink);font-size:15px;padding:6px 10px;border:1.5px solid var(--ink)}
+/* manifesto */
+.mani{padding:44px 0 50px}
+.mani h2{font:700 clamp(28px,4vw,42px)/1.05 "Pixelify Sans",monospace;margin:0 0 6px;color:#f3e9c9}
+.mani p.k{margin:0 0 22px;max-width:60ch}
+.mani ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.mani li{border-top:3px solid var(--sage);padding-top:10px;font-size:15px}
+.mani li b{display:block;color:#f3e9c9;font:700 18px/1.25 "Pixelify Sans",monospace;margin-bottom:4px}
+footer{padding:22px 0 40px;font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  .col{border-left:0;border-top:3px solid var(--line);padding:22px 0 18px}
+  .col:first-child{border-top:0}
+  .view{margin-left:0}
+  #thread::before{left:10px}
+  .node{width:auto;margin-left:38px!important}
+  .node::before{left:-38px!important;right:auto!important}
+  .pivot{margin-left:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#star g{transform-origin:50% 50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="#">Sasha Wilkinson</a><span><a href="#">home</a><a href="#" aria-current="page">work</a><a href="#">personal</a></span></nav>
+  <header>
+    <svg id="star" viewBox="0 0 120 120" aria-hidden="true"><g><path id="burst" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="60" cy="60" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M53 58c4-5 10-4 13 0M54 63c4 3 9 3 12-1M56 55l8 10M64 55l-8 10" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    <h1>work</h1>
+    <p class="lede">Every job I've taken has pulled me back to the same question: <b>who gets left out of the system, and how do we make room for them?</b> Pick a lens to see one side of the work, or follow the thread to see how it all connects.</p>
+  </header>
+</div>
+
+<div class="band">
+  <div class="wrap lens">
+    <h2>My work as <span id="as">a...</span></h2>
+    <div class="roles" id="roles"></div>
+    <div class="view" role="group" aria-label="View">
+      <button id="vChap" aria-pressed="true">chapters</button>
+      <button id="vThread" aria-pressed="false">the thread</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="chapters" aria-live="polite"></section>
+  <section id="thread" hidden></section>
+</main>
+
+<section class="band">
+  <div class="wrap mani">
+    <h2>And that is exactly what I want to do.</h2>
+    <p class="k">Solutions should be intersectional. Here's what every role above is working toward.</p>
+    <ol>
+      <li><b>Make education approachable</b>More accessible, inclusive, and approachable, for every kind of learner.</li>
+      <li><b>Make space for different thinkers</b>Room for alternative and diverse ways of thinking, and the people who think them.</li>
+      <li><b>Re-evaluate what we teach</b>Look again at the material being taught and its impacts on society.</li>
+      <li><b>Question repeated narratives</b>Reflect on how certain narratives gain truth through repetition, and which ones are marginalized.</li>
+    </ol>
+  </div>
+</section>
+<div class="wrap"><footer>Prototype built from your current work page. Dashed boxes mark places where the story still needs your words. The order on the thread is a best guess.</footer></div>
+
+<script>
+{
+const R={
+  community:{name:"Community Builder",where:"Agora",soul:"Placeholder: one line on why community is where you want your work to live.",stats:["placeholder stat"]},
+  design:{name:"Designer + Marketing",where:"Aahana's",soul:"It started with offering to help on a slow day.",stats:["<$110K → $400K sales","stocked across the USA","all New England Whole Foods"]},
+  educator:{name:"Educator",where:"Ages 5 to adult",soul:"I love learning, teaching, and working with students.",stats:["youngest instructor at 16","camp featured in Forbes 30 Under 30","TA at UBC"]},
+  learner:{name:"Learner + Researcher",where:"UCL",soul:"Getting by is not how I believe innovative solutions form.",stats:["UCL Institute of Education","economics + systems"]}
+};
+const tbd=t=>`<p class="tbd"><b>To write:</b> ${t}</p>`;
+// n = order on the thread; pivot = line shown before the node on the thread
+const S=[
+ {r:"educator",n:1,when:"school",t:"Finding my love for teaching",tease:"Tutoring maths and joining Best Buddies.",b:`<p>I tutored maths to younger students and joined Best Buddies, working with special abilities peers and building lasting friendships.</p><p>Doing this I first learned that I love learning, teaching, and working with students.</p>`},
+ {r:"design",n:2,when:"high school",t:"Helping out",tease:"A frazzled customer at the ice cream shop needed a poster.",b:`<p>In high school, I worked in an ice cream shop. One day, someone came in a bit frazzled, trying to create a poster for their new company.</p><p>It was a slow day, so I offered to help. The next week they came back and asked for help designing something else. I kept helping out with miscellaneous graphics, designs, and tasks.</p><p class="big">My first marketing and design job, for a company whose mission I actually believed in!</p>`},
+ {r:"educator",n:3,when:"age 16",t:"Teaching more formally",tease:"The youngest instructor at a camp later featured in Forbes 30 Under 30.",b:`<p>At 16 I started as the youngest instructor, teaching public speaking, debate and Model UN to students aged 8 to 14 at a local summer camp that went on to be featured in Forbes 30 Under 30.</p><p>Working at an up-and-coming afterschool enrichment program was not easy. New staff needed to be trained, resources needed to be designed, and curriculum needed to be developed.</p><p class="big">This is what I did.</p>`},
+ {r:"educator",n:4,when:"COVID, then Canada",t:"Keeping kids learning online",tease:"Creative lessons through lockdown, and teaching on remotely after moving.",b:`<p>When COVID hit, we had to get creative. I stayed working online, developing engaging activities and lessons to keep learning, socializing, and being a kid as normal as possible.</p><p>Moving to Canada did not stop me. I continued teaching remotely until everything went back in person, and even got to see some of my first students grow up.</p>`},
+ {r:"design",n:5,when:"2022 to 2025",t:"A team of two, across time zones",tease:"Growing sales from under $110K to $400K.",b:`<p>Connecting through calls across time zones, we made a small team. The two of us worked with other small businesses, customers, influencers, and retailers, doing whatever needed to get done to get the product placed.</p><p class="big">Sales grew from under US$110,000 (2022) to US$400,000 (2025).</p>`},
+ {r:"educator",n:6,when:"UBC",t:"Helping other teachers",tease:"Teaching assistant for project analysis and MEL report writing.",b:`<p>But I wanted to keep teaching. So I became a Teaching Assistant on development project analysis and Monitoring, Evaluation, and Learning (MEL) report writing at UBC.</p><p>Here I learned that I liked working with undergraduate students and in a more academic setting.</p>`},
+ {r:"educator",n:7,when:"senior educator",t:"The hardest classroom",tease:"20 kids, one educator, very little support.",b:`<p>Knowing that I loved teaching students aged 8 to adult, I wanted to try something new: Senior Educator at an educational camp, working with students aged 5 to 10.</p><p>That was HARRDDD. Kids are cute, but 20 kids with one educator, one support staff and very little support is quite difficult.</p><p>It did not matter how hard we worked. If the resources are not there, parents are not on the same page, and the curriculum does not fit the age group, it is very difficult to make actual learning happen.</p>`},
+ {r:"learner",n:8,when:"London",pivot:"If this is my experience, what is it like for full-time educators? I decided I wanted to support teachers on a systemic level.",t:"Learning how education systems work",tease:"UCL's Institute of Education, with peers from around the world.",b:`<p>To work on a systemic level, I needed to learn more about education systems and talk to real teachers.</p><p>That took me to University College London's Institute of Education. There, I worked with peers who had spent years in education around the world, while studying global education systems and higher education in formal settings.</p>`},
+ {r:"educator",n:9,when:"UCL",t:"Teaching economics differently",tease:"Tutoring neurodivergent students who were told they wouldn't understand it.",b:`<p>Simultaneously, I began work as an undergraduate economics tutor, working with diverse neurodivergent students on micro and macroeconomic foundations. Students who questioned everything and thought differently encouraged me to teach differently.</p><p>Seeing students who were told they "would not understand it" go beyond understanding to critiquing and excelling was one of the most gratifying experiences I've had as an educator.</p><p>I wondered if I would not have been the only female student of color in my economics courses if introductory teaching were more approachable and inclusive.</p>`},
+ {r:"learner",n:10,when:"UCL",t:"Seeing academia from the inside",tease:"Burnout on both sides of the lecture hall.",b:`<p>Though I learned a lot about economic theory, I also had qualms with the way modern academic thought is approached, especially in fast-paced courses. I longed for more collaborative discussion and criticality, but it seemed like no one had the capacity.</p><p>I talked to associate professors about the burnout they felt: adapting to new technology, competing for attention, managing larger classes with few teaching assistants, all while doing their own research and supervising students.</p><p class="big">Getting by is not how I believe innovative solutions form.</p>`},
+ {r:"learner",n:11,when:"research",t:"Following my own questions",tease:"What if my interests lie outside the existing data?",b:`<p>Even in my own research, I was advised to stick to established methods and choose achievable topics, which meant working within the confines of existing data and literature.</p><p class="big">But what if my interests lie elsewhere?</p>${tbd("what you researched instead, and what you found. Your home page mentions information that is missing or inconsistently reported. This is the place to tell that story.")}`},
+ {r:"design",n:12,when:"today",t:"Building the brand",tease:"Now stocked across the USA and in all New England Whole Foods.",b:`<p>I got the opportunity to collaborate on product development, design, brand narrative, design-kit assets, and the marketing approach.</p><p class="big">A product now stocked across the USA, and in all New England Whole Foods!</p><p>I have since passed the torch to someone new, and you'll still find me helping out in the background or at events &lt;3</p><p><a href="https://www.instagram.com/aahanas_naturals/">@aahanas_naturals</a></p>`},
+ {r:"community",n:13,when:"now",pivot:"Something more hands-on, in my local community.",t:"Agora",tease:"Placeholder: what Agora is, in one line.",b:tbd("what Agora is, who it brings together, what you built or organized, and one moment that made it worth it. A number (members, events, people reached) would make a good stat chip.")}
+];
+const keys=Object.keys(R);let role="all",view="chap";
+const card=s=>`<div class="card" data-r="${s.r}"><button aria-expanded="false"><span class="t">${s.t}<i aria-hidden="true">+</i></span><span class="when">${s.when}</span><span class="tease">${s.tease}</span></button><div class="body"><div>${s.b}</div></div></div>`;
+const chap=document.getElementById('chapters'),thr=document.getElementById('thread');
+chap.innerHTML=keys.map(k=>{const c=R[k];return `<div class="col" data-r="${k}"><h3>${c.name}</h3><div class="where">${c.where}</div><p class="soul">${c.soul}</p><div class="stats">${c.stats.map(x=>`<span class="stat">${x}</span>`).join('')}</div>${S.filter(s=>s.r==k).map(card).join('')}</div>`}).join('');
+thr.innerHTML=[...S].sort((a,b)=>a.n-b.n).map(s=>(s.pivot?`<p class="pivot">${s.pivot}</p>`:'')+`<div class="node" data-r="${s.r}"><span class="tag">${R[s.r].name}</span>${card(s)}</div>`).join('');
+// pivots break nth-child alternation, so set sides explicitly
+[...thr.querySelectorAll('.node')].forEach((n,i)=>{n.style.marginLeft=i%2?'auto':'';n.style.marginRight=i%2?'':'auto';n.classList.toggle('rt',i%2==1)});
+const st=document.createElement('style');st.textContent=`#thread .node::before{right:-43px;left:auto}#thread .node.rt::before{left:-43px;right:auto}`;document.head.append(st);
+document.addEventListener('click',e=>{const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,o=!c.hasAttribute('data-open');c.toggleAttribute('data-open',o);b.setAttribute('aria-expanded',o)});
+const rb=document.getElementById('roles');
+rb.innerHTML=[["all","all of it"],...keys.map(k=>[k,R[k].name.toLowerCase()])].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k=='all'}">${l}</button>`).join('');
+const as=document.getElementById('as');
+function render(){
+  rb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==role));
+  as.textContent=role=="all"?"a...":(/^[aeiou]/i.test(R[role].name)?"an ":"a ")+R[role].name.toLowerCase();
+  chap.classList.toggle('solo',role!="all");
+  chap.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.dataset.r==role));
+  thr.querySelectorAll('.node').forEach(n=>n.classList.toggle('dim',role!="all"&&n.dataset.r!=role));
+  chap.hidden=view!="chap";thr.hidden=view!="thread";
+  document.getElementById('vChap').setAttribute('aria-pressed',view=="chap");
+  document.getElementById('vThread').setAttribute('aria-pressed',view=="thread");
+  try{localStorage.setItem('workView',view)}catch(e){}
+}
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){role=b.dataset.k;render()}});
+document.getElementById('vChap').onclick=()=>{view="chap";render()};
+document.getElementById('vThread').onclick=()=>{view="thread";render()};
+try{const v=localStorage.getItem('workView');if(v=="thread")view=v}catch(e){}
+// hand-drawn starburst
+let d="",n=11;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?16+((i*7)%5):44+((i*13)%14);d+=(i?"L":"M")+(60+Math.cos(a)*r).toFixed(1)+" "+(60+Math.sin(a)*r).toFixed(1)}
+const p=document.getElementById('burst');p.setAttribute('d',d+"Z");
+render();
+}
+</script>
+</body>
+</html>

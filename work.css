@@ -1,0 +1,583 @@
+/* Work page. Loaded after style.css, which gives the font, background and dotted grid. */
+
+.work-page {
+    --ink: #a8221a;          /* red: headings, rules, chips, timeline */
+    --text: #3b2a2a;         /* body text */
+    --soft: #6d5f5a;         /* quieter text, placeholder borders */
+    --band: #3e443a;         /* olive banner */
+    --sage: #b6c2a4;         /* banner text */
+    --cream: #f3e9c9;        /* banner highlight */
+    --chip: #a39b9a;         /* story buttons */
+    --chip-ink: #7e1a12;
+    --card: rgba(255, 255, 255, 0.85);
+
+    font-size: 15.5px;
+    line-height: 1.6;
+    overflow-x: clip;
+}
+
+/* style.css sets box-sizing on elements only; include ::before / ::after here */
+.work-page *::before,
+.work-page *::after {
+    box-sizing: border-box;
+}
+
+
+.work-page main a,
+.site-footer a {
+    color: var(--ink);
+}
+
+.work-page button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.work-page :focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 3px;
+}
+
+.band :focus-visible {
+    outline-color: var(--cream);     /* red would vanish on the dark banner */
+}
+
+/* ---------- Page header: starburst + "work" ---------- */
+.page-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px 28px;
+    padding: 30px 0 26px;
+}
+
+.burst {
+    width: clamp(90px, 14vw, 150px);
+    height: auto;
+    fill: none;
+    stroke: var(--text);
+    stroke-linejoin: round;
+}
+
+.burst g {
+    transform-origin: 60px 60px;
+    animation: spin 40s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.page-title {
+    margin: 0;
+    color: var(--ink);
+    font: 700 clamp(64px, 13vw, 150px) / 0.9 'Space Mono', monospace;
+    letter-spacing: -0.04em;
+}
+
+.lede {
+    grid-column: 1 / -1;
+    max-width: 62ch;
+    margin: 6px 0 0;
+    font-size: 16px;
+}
+
+.lede b {
+    color: var(--ink);
+}
+
+/* ---------- Olive banner: role lens + view toggle ---------- */
+.band {
+    background: var(--band);
+    color: var(--sage);
+}
+
+.lens {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+.lens h2 {
+    flex-basis: 100%;                /* own line, so the buttons always sit below it */
+    margin: 0;
+    font: 400 clamp(26px, 4vw, 40px) / 1.05 'Pixelify Sans', monospace;
+}
+
+#as {
+    display: inline-block;
+    min-width: 3ch;
+    padding: 0 4px;
+    color: var(--cream);
+    border-bottom: 3px solid var(--cream);
+}
+
+.roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.roles button,
+.view button {
+    min-height: 44px;
+    padding: 9px 14px;
+    background: transparent;
+    border: 1.5px solid var(--sage);
+    border-radius: 3px;
+    color: var(--sage);
+    font-size: 14px;
+}
+
+.roles button:hover,
+.view button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.roles button[aria-pressed="true"],
+.view button[aria-pressed="true"] {
+    background: var(--sage);
+    color: var(--band);
+    font-weight: 700;
+}
+
+/* view toggle: cream instead of sage, joined into one switch,
+   so it reads as separate from the role buttons */
+.view {
+    display: flex;
+    margin-left: auto;
+    border: 1.5px solid var(--cream);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.view button {
+    border: 0;
+    border-radius: 0;
+    color: var(--cream);
+}
+
+.view button + button {
+    border-left: 1.5px solid var(--cream);
+}
+
+.view button[aria-pressed="true"] {
+    background: var(--cream);
+    color: var(--band);
+}
+
+.view button:focus-visible {
+    outline-offset: -4px;            /* keep the outline inside the switch */
+}
+
+/* ---------- Chapters view: one column per role ---------- */
+#chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    padding: 34px 0 10px;
+    /* every column has a red rule on its left; shifting the grid left and
+       clipping it hides the rule on whichever column starts a row */
+    margin-left: -22px;
+    overflow: hidden;
+}
+
+.col {
+    padding: 0 22px 30px;
+    border-left: 3px solid var(--ink);
+    margin-left: -3px;
+}
+
+.col h3 {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font: 400 clamp(26px, 3vw, 34px) / 1.1 'Pixelify Sans', monospace;
+}
+
+.where {
+    margin: 4px 0 12px;
+    color: var(--ink);
+    font-size: clamp(28px, 1.2vw, 40px);
+    line-height: 1.1;
+}
+
+.soul {
+    margin: 0 0 14px;
+    color: var(--soft);
+    font-size: 14.5px;
+    font-style: italic;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 16px;
+}
+
+.stat {
+    padding: 3px 8px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+/* one role chosen: show just that column, wider */
+#chapters.solo {
+    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0;
+}
+
+#chapters.solo .col {
+    max-width: 760px;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+}
+
+#chapters.solo .col:not(.on) {
+    display: none;
+}
+
+/* ---------- Story cards ---------- */
+.card {
+    margin: 0 0 10px;
+}
+
+.card > button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    background: var(--chip);
+    border: 0;
+    border-radius: 4px;
+    color: var(--chip-ink);
+    text-align: left;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card > button:hover,
+.card > button:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.card .t {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.card .t i {
+    font-style: normal;
+    transition: transform 0.25s;
+}
+
+.card[data-open] .t i {
+    transform: rotate(45deg);        /* + becomes × */
+}
+
+.card .when {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    opacity: 0.85;
+}
+
+/* one-line teaser slides open on hover / keyboard focus */
+.card .tease {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    transition: max-height 0.3s, opacity 0.3s, margin 0.3s;
+}
+
+.card > button:hover .tease,
+.card > button:focus-visible .tease {
+    max-height: 6em;
+    margin-top: 6px;
+    opacity: 1;
+}
+
+.card[data-open] .tease {
+    display: none;
+}
+
+/* full story: height animates from 0fr to 1fr */
+.body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s;
+}
+
+.card[data-open] .body {
+    grid-template-rows: 1fr;
+}
+
+.body > div {
+    overflow: hidden;
+    visibility: hidden;              /* keeps links in a closed story out of the tab order */
+    transition: visibility 0s 0.35s;
+}
+
+.card[data-open] .body > div {
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.body p {
+    margin: 12px 2px 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+}
+
+.body p:last-child {
+    margin-bottom: 8px;
+}
+
+.body .big {
+    color: var(--ink);
+    font: 400 22px / 1.25 'Pixelify Sans', monospace;
+}
+
+/* "To write:" placeholder boxes */
+.tbd {
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1.5px dashed var(--soft);
+    border-radius: 4px;
+    color: var(--soft);
+}
+
+.body p.tbd {
+    font-size: 13.5px;
+}
+
+.tbd b {
+    color: var(--ink);
+}
+
+/* ---------- Thread view: one red line through time ---------- */
+#thread {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 0 20px;
+}
+
+#thread::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: 20px;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--ink);
+}
+
+.node {
+    position: relative;
+    width: calc(50% - 34px);         /* 34px gap to the line */
+    margin: 0 0 22px;
+    transition: opacity 0.3s;
+}
+
+.node.left  { margin-right: auto; }
+.node.right { margin-left: auto; }
+
+/* diamond on the line: 14px square, centred 34px past the card's edge */
+.node::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    width: 14px;
+    height: 14px;
+    background: #ededed;
+    border: 3px solid var(--ink);
+    transform: rotate(45deg);
+}
+
+.node.left::before  { right: -41px; }
+.node.right::before { left: -41px; }
+
+.node .tag {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--ink);
+    font: 400 13px / 1 'Pixelify Sans', monospace;
+}
+
+.dim {
+    opacity: 0.28;
+}
+
+/* "I wondered..." moments, sitting on the line */
+.pivot {
+    position: relative;
+    z-index: 1;
+    max-width: 440px;
+    margin: 6px auto 28px;
+    padding: 6px 10px;
+    background: #ededed;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-size: 15px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ---------- Manifesto band ---------- */
+.mani {
+    padding-top: 44px;
+    padding-bottom: 50px;
+}
+
+.mani h2 {
+    margin: 0 0 6px;
+    color: var(--cream);
+    font: 400 clamp(28px, 4vw, 42px) / 1.05 'Pixelify Sans', monospace;
+}
+
+.mani .k {
+    max-width: 60ch;
+    margin: 0 0 22px;
+}
+
+.mani ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mani li {
+    padding-top: 10px;
+    border-top: 3px solid var(--sage);
+    font-size: 15px;
+}
+
+.mani li b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cream);
+    font: 400 18px / 1.25 'Pixelify Sans', monospace;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding-top: 22px;
+    padding-bottom: 40px;
+    color: var(--soft);
+    font-size: 13px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: 18px;
+}
+
+.footer-links a:last-child {
+    margin-right: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Phones and narrow screens ---------- */
+@media (max-width: 720px) {
+    #chapters {
+        grid-template-columns: minmax(0, 1fr);
+        margin-left: 0;
+    }
+
+    .col {
+        margin-left: 0;
+        padding: 22px 0 18px;
+        border-left: 0;
+    }
+
+    .col + .col {
+        border-top: 3px solid var(--ink);
+    }
+
+    #chapters.solo .col {
+        border-top: 0;
+    }
+
+    .view {
+        margin-left: 0;
+    }
+
+    /* line on the left, cards stacked */
+    #thread::before {
+        left: 10px;
+        margin-left: 0;
+    }
+
+    .node,
+    .node.left,
+    .node.right {
+        width: auto;
+        margin-left: 38px;
+        margin-right: 0;
+    }
+
+    .node.left::before,
+    .node.right::before {
+        left: -33.5px;               /* centres it on the line at 11.5px */
+        right: auto;
+    }
+
+    .pivot {
+        max-width: none;
+        margin-left: 38px;
+        margin-right: 0;
+    }
+}
+
+/* ---------- No motion for people who ask for less ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .work-page *,
+    .work-page *::before {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Pixelify's "fi" ligature looks like an "A", so turn ligatures off.
+   Kept last: the font shorthands above would otherwise reset it. */
+.lens h2,
+.col h3,
+.body .big,
+.node .tag,
+.mani h2,
+.mani li b {
+    font-variant-ligatures: none;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Work | Sasha Wilkinson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="work.css">
+</head>
+<body class="work-page">
+    <div class="wrap">
+        <!-- one-line site nav, as in design/work-prototype.html -->
+        <nav class="site-nav">
+            <a class="site-name" href="index.html">Sasha Wilkinson</a>
+            <span class="site-links">
+                <a href="index.html">home</a>
+                <a href="work.html" aria-current="page">work</a>
+                <a href="personal.html">personal</a>
+            </span>
+        </nav>
+
+        <header class="page-head">
+            <svg class="burst" viewBox="0 0 120 120" aria-hidden="true">
+                <g>
+                    <path d="M104.0 60.0L77.3 65.1L107.1 90.3L71.1 72.8L82.4 109.1L62.3 75.8L52.6 111.5L51.7 78.2L27.3 97.8L44.0 70.3L13.9 73.5L42.0 60.0L15.9 47.0L45.7 50.8L31.2 26.7L53.4 45.4L52.0 4.6L62.8 40.2L82.4 10.9L72.4 45.6L103.7 31.9L77.3 54.9Z" stroke-width="2.4" />
+                    <circle cx="60" cy="60" r="9" stroke-width="2" />
+                    <path d="M53 58c4-5 10-4 13 0M54 63c4 3 9 3 12-1M56 55l8 10M64 55l-8 10" stroke-width="1.6" />
+                </g>
+            </svg>
+            <h1 class="page-title">work</h1>
+            <p class="lede">Every job I've taken has pulled me back to the same question: <b>who gets left out of the system, and how do we make room for them?</b> Pick a lens to see one side of the work, or follow the thread to see how it all connects.</p>
+        </header>
+    </div>
+
+    <!-- olive banner: role buttons + view toggle (buttons are added by work.js) -->
+    <div class="band">
+        <div class="wrap lens">
+            <h2>My work as <span id="as">a...</span></h2>
+            <div class="roles" id="roles"></div>
+            <div class="view" role="group" aria-label="View">
+                <button type="button" id="view-chapters" aria-pressed="true">chapters</button>
+                <button type="button" id="view-thread" aria-pressed="false">the thread</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="wrap">
+        <section id="chapters" aria-label="Chapters"></section>
+        <section id="thread" aria-label="The thread" hidden></section>
+    </main>
+
+    <section class="band">
+        <div class="wrap mani">
+            <h2>And that is exactly what I want to do.</h2>
+            <p class="k">Solutions should be intersectional. Here's what every role above is working toward.</p>
+            <ol>
+                <li><b>Approachable, Accessible, and Inclusive Learning </b> Learning is multi-directional. Making space for all types of knowlege centered on building a more beloved community. 
+                <li><b>More Sustainable Resource Systems</b> Collaborating towards more circular resource and knowledge systems. </li>
+                <li><b>Re-evaluate what and how we teach and learn</b>Look again at the material being taught and its impacts on society.</li>
+                <li><b>Question repeated narratives</b>Reflect on how certain narratives gain truth through repetition, and which ones are marginalized.</li>
+            </ol>
+        </div>
+    </section>
+
+    <footer class="wrap site-footer">
+        <p>Sasha Wilkinson &middot; Vancouver, Canada &middot; Let's connect: <a href="mailto:wilkinsonsas90@gmail.com">wilkinsonsas90@gmail.com</a></p>
+        <p class="footer-links">
+            <a href="index.html">home</a>
+            <a href="work.html" aria-current="page">work</a>
+            <a href="personal.html">personal</a>
+        </p>
+    </footer>
+
+    <script src="work.js"></script>
+</body>
+</html>

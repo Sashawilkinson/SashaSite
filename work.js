@@ -1,0 +1,241 @@
+// ---------- Content ----------
+// To add a story, add one object to STORIES.
+//   r      = which role it belongs to (a key of ROLES)
+//   n      = its place on "the thread" (time order)
+//   pivot  = optional "I wondered..." line shown on the thread just before this story
+//   t      = title, when = time, tease = one-line teaser, b = the full story (HTML)
+
+const ROLES = {
+    community: {
+        name: "Community Builder",
+        where: "Agora",
+        soul: "Placeholder: one line on why community is where you want your work to live.",
+        stats: ["placeholder stat"]
+    },
+    design: {
+        name: "Designer + Marketing",
+        where: "Aahana's",
+        soul: "It started with offering to help on a slow day.",
+        stats: ["<$110K → $400K sales", "stocked across the USA", "all New England Whole Foods"]
+    },
+    educator: {
+        name: "Educator",
+        where: "Ages 5 to adult",
+        soul: "I love learning, teaching, and working with students.",
+        stats: ["youngest instructor at 16", "camp featured in Forbes 30 Under 30", "TA at UBC"]
+    },
+    learner: {
+        name: "Learner + Researcher",
+        where: "UCL",
+        soul: "Getting by is not how I believe innovative solutions form.",
+        stats: ["UCL Institute of Education", "economics + systems"]
+    }
+};
+
+// a dashed "To write:" box for parts of a story that still need writing
+const tbd = text => `<p class="tbd"><b>To write:</b> ${text}</p>`;
+
+const STORIES = [
+    {
+        r: "educator", n: 1, when: "school",
+        t: "Finding my love for teaching",
+        tease: "Tutoring maths and joining Best Buddies.",
+        b: `<p>I tutored maths to younger students and joined Best Buddies, working with special abilities peers and building lasting friendships.</p><p>Doing this I first learned that I love learning, teaching, and working with students.</p>`
+    },
+    {
+        r: "design", n: 2, when: "high school",
+        t: "Helping out",
+        tease: "A frazzled customer at the ice cream shop needed a poster.",
+        b: `<p>In high school, I worked in an ice cream shop. One day, someone came in a bit frazzled, trying to create a poster for their new company.</p><p>It was a slow day, so I offered to help. The next week they came back and asked for help designing something else. I kept helping out with miscellaneous graphics, designs, and tasks.</p><p class="big">My first marketing and design job, for a company whose mission I actually believed in!</p>`
+    },
+    {
+        r: "educator", n: 3, when: "age 16",
+        t: "Teaching more formally",
+        tease: "The youngest instructor at a camp later featured in Forbes 30 Under 30.",
+        b: `<p>At 16 I started as the youngest instructor, teaching public speaking, debate and Model UN to students aged 8 to 14 at a local summer camp that went on to be featured in Forbes 30 Under 30.</p><p>Working at an up-and-coming afterschool enrichment program was not easy. New staff needed to be trained, resources needed to be designed, and curriculum needed to be developed.</p><p class="big">This is what I did.</p>`
+    },
+    {
+        r: "educator", n: 4, when: "COVID, then Canada",
+        t: "Keeping kids learning online",
+        tease: "Creative lessons through lockdown, and teaching on remotely after moving.",
+        b: `<p>When COVID hit, we had to get creative. I stayed working online, developing engaging activities and lessons to keep learning, socializing, and being a kid as normal as possible.</p><p>Moving to Canada did not stop me. I continued teaching remotely until everything went back in person, and even got to see some of my first students grow up.</p>`
+    },
+    {
+        r: "design", n: 5, when: "2022 to 2025",
+        t: "A team of two, across time zones",
+        tease: "Growing sales from under $110K to $400K.",
+        b: `<p>Connecting through calls across time zones, we made a small team. The two of us worked with other small businesses, customers, influencers, and retailers, doing whatever needed to get done to get the product placed.</p><p class="big">Sales grew from under US$110,000 (2022) to US$400,000 (2025).</p>`
+    },
+    {
+        r: "educator", n: 6, when: "UBC",
+        t: "Helping other teachers",
+        tease: "Teaching assistant for project analysis and MEL report writing.",
+        b: `<p>But I wanted to keep teaching. So I became a Teaching Assistant on development project analysis and Monitoring, Evaluation, and Learning (MEL) report writing at UBC.</p><p>Here I learned that I liked working with undergraduate students and in a more academic setting.</p>`
+    },
+    {
+        r: "educator", n: 7, when: "senior educator",
+        t: "The hardest classroom",
+        tease: "20 kids, one educator, very little support.",
+        b: `<p>Knowing that I loved teaching students aged 8 to adult, I wanted to try something new: Senior Educator at an educational camp, working with students aged 5 to 10.</p><p>That was HARRDDD. Kids are cute, but 20 kids with one educator, one support staff and very little support is quite difficult.</p><p>It did not matter how hard we worked. If the resources are not there, parents are not on the same page, and the curriculum does not fit the age group, it is very difficult to make actual learning happen.</p>`
+    },
+    {
+        r: "learner", n: 8, when: "London",
+        pivot: "If this is my experience, what is it like for full-time educators? I decided I wanted to support teachers on a systemic level.",
+        t: "Learning how education systems work",
+        tease: "UCL's Institute of Education, with peers from around the world.",
+        b: `<p>To work on a systemic level, I needed to learn more about education systems and talk to real teachers.</p><p>That took me to University College London's Institute of Education. There, I worked with peers who had spent years in education around the world, while studying global education systems and higher education in formal settings.</p>`
+    },
+    {
+        r: "educator", n: 9, when: "UCL",
+        t: "Teaching economics differently",
+        tease: "Tutoring neurodivergent students who were told they wouldn't understand it.",
+        b: `<p>Simultaneously, I began work as an undergraduate economics tutor, working with diverse neurodivergent students on micro and macroeconomic foundations. Students who questioned everything and thought differently encouraged me to teach differently.</p><p>Seeing students who were told they "would not understand it" go beyond understanding to critiquing and excelling was one of the most gratifying experiences I've had as an educator.</p><p>I wondered if I would not have been the only female student of color in my economics courses if introductory teaching were more approachable and inclusive.</p>`
+    },
+    {
+        r: "learner", n: 10, when: "UCL",
+        t: "Seeing academia from the inside",
+        tease: "Burnout on both sides of the lecture hall.",
+        b: `<p>Though I learned a lot about economic theory, I also had qualms with the way modern academic thought is approached, especially in fast-paced courses. I longed for more collaborative discussion and criticality, but it seemed like no one had the capacity.</p><p>I talked to associate professors about the burnout they felt: adapting to new technology, competing for attention, managing larger classes with few teaching assistants, all while doing their own research and supervising students.</p><p class="big">Getting by is not how I believe innovative solutions form.</p>`
+    },
+    {
+        r: "learner", n: 11, when: "research",
+        t: "Following my own questions",
+        tease: "What if my interests lie outside the existing data?",
+        b: `<p>Even in my own research, I was advised to stick to established methods and choose achievable topics, which meant working within the confines of existing data and literature.</p><p class="big">But what if my interests lie elsewhere?</p>${tbd("what you researched instead, and what you found. Your home page mentions information that is missing or inconsistently reported. This is the place to tell that story.")}`
+    },
+    {
+        r: "design", n: 12, when: "today",
+        t: "Building the brand",
+        tease: "Now stocked across the USA and in all New England Whole Foods.",
+        b: `<p>I got the opportunity to collaborate on product development, design, brand narrative, design-kit assets, and the marketing approach.</p><p class="big">A product now stocked across the USA, and in all New England Whole Foods!</p><p>I have since passed the torch to someone new, and you'll still find me helping out in the background or at events &lt;3</p><p><a href="https://www.instagram.com/aahanas_naturals/">@aahanas_naturals</a></p>`
+    },
+    {
+        r: "community", n: 13, when: "now",
+        pivot: "Something more hands-on, in my local community.",
+        t: "Agora",
+        tease: "Placeholder: what Agora is, in one line.",
+        b: tbd("what Agora is, who it brings together, what you built or organized, and one moment that made it worth it. A number (members, events, people reached) would make a good stat chip.")
+    }
+];
+
+
+// ---------- Rendering ----------
+
+const roleKeys = Object.keys(ROLES);
+let role = "all";       // "all" or a key of ROLES
+let view = "chapters";  // "chapters" or "thread"
+
+const chaptersEl = document.getElementById("chapters");
+const threadEl = document.getElementById("thread");
+const rolesEl = document.getElementById("roles");
+const asEl = document.getElementById("as");
+const chaptersBtn = document.getElementById("view-chapters");
+const threadBtn = document.getElementById("view-thread");
+
+// plain text (like the stat chips) is escaped so "<$110K" shows as written
+const esc = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// each story appears in both views, so ids get a prefix to stay unique
+function storyCard(story, prefix) {
+    const id = `${prefix}-${story.n}`;
+    return `
+        <div class="card" data-r="${story.r}">
+            <button type="button" aria-expanded="false" aria-controls="${id}">
+                <span class="t">${story.t}<i aria-hidden="true">+</i></span>
+                <span class="when">${story.when}</span>
+                <span class="tease">${story.tease}</span>
+            </button>
+            <div class="body" id="${id}"><div>${story.b}</div></div>
+        </div>`;
+}
+
+// Chapters: one column per role
+chaptersEl.innerHTML = roleKeys.map(key => {
+    const r = ROLES[key];
+    const stories = STORIES.filter(s => s.r === key).map(s => storyCard(s, "chap")).join("");
+    return `
+        <div class="col" data-r="${key}">
+            <h3>${r.name}</h3>
+            <p class="where">${r.where}</p>
+            <p class="soul">${r.soul}</p>
+            <div class="stats">${r.stats.map(x => `<span class="stat">${esc(x)}</span>`).join("")}</div>
+            ${stories}
+        </div>`;
+}).join("");
+
+// The thread: every story in time order, alternating sides
+threadEl.innerHTML = [...STORIES]
+    .sort((a, b) => a.n - b.n)
+    .map((s, i) => {
+        const pivot = s.pivot ? `<p class="pivot">${s.pivot}</p>` : "";
+        const side = i % 2 ? "right" : "left";
+        return `${pivot}
+            <div class="node ${side}" data-r="${s.r}">
+                <span class="tag">${ROLES[s.r].name}</span>
+                ${storyCard(s, "thread")}
+            </div>`;
+    }).join("");
+
+// Role buttons
+rolesEl.innerHTML = [["all", "all of it"], ...roleKeys.map(k => [k, ROLES[k].name.toLowerCase()])]
+    .map(([key, label]) => `<button type="button" data-k="${key}" aria-pressed="${key === "all"}">${label}</button>`)
+    .join("");
+
+function render() {
+    rolesEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === role));
+
+    if (role === "all") {
+        asEl.textContent = "a...";
+    } else {
+        const name = ROLES[role].name.toLowerCase();
+        asEl.textContent = (/^[aeiou]/.test(name) ? "an " : "a ") + name;
+    }
+
+    // chapters: show only the chosen column, wider
+    chaptersEl.classList.toggle("solo", role !== "all");
+    chaptersEl.querySelectorAll(".col").forEach(c => c.classList.toggle("on", c.dataset.r === role));
+
+    // thread: fade the other roles
+    threadEl.querySelectorAll(".node").forEach(n => n.classList.toggle("dim", role !== "all" && n.dataset.r !== role));
+
+    chaptersEl.hidden = view !== "chapters";
+    threadEl.hidden = view !== "thread";
+    chaptersBtn.setAttribute("aria-pressed", view === "chapters");
+    threadBtn.setAttribute("aria-pressed", view === "thread");
+}
+
+
+// ---------- Interactions ----------
+
+// open / close a story card
+document.addEventListener("click", e => {
+    const button = e.target.closest(".card > button");
+    if (!button) return;
+    const card = button.parentElement;
+    const open = !card.hasAttribute("data-open");
+    card.toggleAttribute("data-open", open);
+    button.setAttribute("aria-expanded", open);
+});
+
+rolesEl.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    role = button.dataset.k;
+    render();
+});
+
+function setView(v) {
+    view = v;
+    try { localStorage.setItem("workView", view); } catch (err) { /* storage blocked: just don't remember */ }
+    render();
+}
+
+chaptersBtn.addEventListener("click", () => setView("chapters"));
+threadBtn.addEventListener("click", () => setView("thread"));
+
+// remember the chosen view between visits
+try {
+    if (localStorage.getItem("workView") === "thread") view = "thread";
+} catch (err) { /* ignore */ }
+
+render();
