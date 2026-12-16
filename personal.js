@@ -180,9 +180,7 @@ const POPUPS = {
         title: "I love my computer!",
         kicker: "Honestly I love doing computer time, learning new things, and .",
         body: () => `
-            <p>The newest thing on my to do list. This website is the first build.</p>
-            <p>That <b>agora cafe</b> sticker is from <a href="work.html">Agora</a>, my community work, and the blue one says <b>Think Globally, Act Locally</b>.</p>
-            ${tbd("the story behind the other stickers.")}`
+            <p>The newest thing on my to do list. This is where I spend a lot of my time, and I am always learning new things.</p>`
     },
     read: {
         title: "Some Books I've Enjoyed",
@@ -196,22 +194,18 @@ const POPUPS = {
                         <span class="rating" aria-label="${rating} out of 5">${rating}/5</span>
                     </li>`).join("")}
             </ol>`
-    },
-    move: {
-        title: "Yoga, running, gymming, and a good old backyard adventure!",
-        kicker: "These shoes have done all three.",
-    
     }
 };
 
 // Collage items, in the order they fly out of the bag.
 //   picture = file name in images/personal/ (without .webp)
-//   popup   = key in POPUPS (leave out for the star, which just spins)
-//   label   = grey hover label
+//   popup   = key in POPUPS (optional: leave out for no pop-up)
+//   label   = grey hover label (optional: leave out for no label)
+//   spin    = true to spin when clicked (the star)
 //   desktop = [x %, y %, width in vw, rotation in degrees]
 //   phone   = [x %, y %, width in vw]   (under 700px wide)
 const ITEMS = [
-    { picture: "star",    label: "spin the star",                       desktop: [7, 11, 6, -6],     phone: [10, 5, 14] },
+    { picture: "star",    spin: true, label: "spin the star",                       desktop: [7, 11, 6, -6],     phone: [10, 5, 14] },
     { picture: "laptop",  popup: "code",   label: "laptop",             desktop: [22, 27, 24, -8],   phone: [32, 12, 54] },
     { picture: "airpods", popup: "music",  label: "music",              desktop: [49, 13, 10, 4],    phone: [78, 10, 24] },
     { picture: "cat",     popup: "cat",    label: "now spinning",       desktop: [66, 20, 9, 8],     phone: [80, 24, 24] },
@@ -227,7 +221,10 @@ const ITEMS = [
     { picture: "apple",   popup: "snack",  label: "Apples are the most tactical fruit",             desktop: [51, 86, 7.5, 12],  phone: [20, 90, 19] },
     { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [59, 93, 2.6, 30],  phone: [44, 81, 7] },
     { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [44, 90, 2.3, -40], phone: [51, 95, 6] },
-    { picture: "shoes",   popup: "move",   label: "running shoes",      desktop: [86, 80, 16, -4],   phone: [66, 90, 42] }
+    { picture: "shoes",   popup: "move",   label: "running shoes",      desktop: [86, 80, 16, -4],   phone: [66, 90, 42] },
+    { picture: "climbingshoes",                                          desktop: [35, 10, 11, 6],    phone: [62, 34, 20] },
+    { picture: "wheel",   label: "ive had too many bikes stolen",         desktop: [8, 87, 10, 0],     phone: [48, 70, 22] },
+    { picture: "bikelights", label: "safety first",                      desktop: [93, 59, 7, -8],    phone: [73, 60, 13] }
 ];
 
 
@@ -248,9 +245,12 @@ itemsEl.innerHTML = ITEMS.map((item, i) => {
     // only items whose pop-up exists in POPUPS open one; the others just show their label
     const hasPopup = item.popup && POPUPS[item.popup];
     const popupAttrs = hasPopup ? `data-popup="${item.popup}" aria-haspopup="dialog"` : "";
-    const kind = item.popup ? "labelled" : "spinner";      // the star (no popup at all) spins
+    // three kinds of item: "spinner" (spin: true) spins when clicked,
+    // "labelled" (has a label) shows it on hover, "decor" (no label) is just a picture to drag around
+    const kind = item.spin ? "spinner" : item.label ? "labelled" : "decor";
+    const labelAttrs = item.label ? `data-tag="${item.label}" aria-label="${item.label}"` : `aria-hidden="true"`;
     return `
-        <button type="button" class="item ${kind}" ${popupAttrs} data-tag="${item.label}" aria-label="${item.label}" tabindex="-1"
+        <button type="button" class="item ${kind}" ${popupAttrs} ${labelAttrs} tabindex="-1"
             style="--i:${i}; --x:${x}; --y:${y}; --w:${w}; --r:${r}; --mx:${mx}; --my:${my}; --mw:${mw}">
             <img src="${IMG}${item.picture}.webp" alt="" draggable="false">
         </button>`;
@@ -268,7 +268,8 @@ function setOpen(open) {
     document.body.classList.toggle("open", open);
     bag.setAttribute("aria-expanded", open);
     bag.setAttribute("aria-label", open ? "Pack my backpack back up" : "Open my backpack");
-    items.forEach(item => item.tabIndex = open ? 0 : -1);   // hidden items stay out of the tab order
+    // hidden items, and decor that does nothing when clicked, stay out of the tab order
+    items.forEach(item => item.tabIndex = open && !item.classList.contains("decor") ? 0 : -1);
     if (!open) closePop();
 }
 

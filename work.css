@@ -601,3 +601,63 @@
     font-style: italic;
     line-height: 1.45;
 }
+
+/* the picture at the bottom of a column (not inside a story) is smaller */
+.col > .story-pic {
+    text-align: center;              /* centres the caption */
+}
+
+.col > .story-pic img {
+    max-width: 170px;
+    margin: 0 auto;                  /* centres the picture */
+}
+
+/* bullet lists inside stories */
+.body ul {
+    margin: 8px 2px 8px;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* "Under construction" box for a role that isn't ready yet (comingSoon: true in work.js) */
+.coming-soon {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 16px 16px;
+    background: var(--card);
+    border: 1.5px dashed var(--ink);
+    border-radius: 4px;
+    color: var(--soft);
+    font-size: 14px;
+}
+
+/* striped caution tape along the top */
+.coming-soon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--ink) 0 10px, var(--cream) 10px 20px);
+}
+
+.coming-soon p {
+    margin: 0;
+}
+
+.coming-soon .cs-title {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font: 400 22px / 1.2 'Pixelify Sans', monospace;
+    font-variant-ligatures: none;
+}
+
+/* a role's logo, above its place name (e.g. Agora Cafe) */
+.col .logo {
+    display: block;
+    width: 64px;
+    height: auto;
+    margin: 6px 0 4px;
+}
