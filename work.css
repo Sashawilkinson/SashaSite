@@ -581,3 +581,23 @@
 .mani li b {
     font-variant-ligatures: none;
 }
+
+/* pictures inside stories (e.g. the Aahana's packaging designs) */
+.story-pic {
+    margin: 14px 0 4px;
+}
+
+.story-pic img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}
+
+.story-pic figcaption {
+    margin-top: 4px;
+    color: var(--soft);
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.45;
+}

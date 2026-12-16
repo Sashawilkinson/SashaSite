@@ -31,13 +31,90 @@ const ALBUMS = [
     ["songs", "Adrianne Lenker"]
 ];
 
+// books I've read, in the order I added them: [title, my rating out of 5]
+const BOOKS = [
+    ["All the Way to The River", 5],
+    ["Mother Mary Comes to me", 4],
+    ["Handmaids Tale", 4],
+    ["The Reader", 5],
+    ["Lolita", 4],
+    ["Decolonial Economics", 5],
+    ["The Fall of the Ivory Tower", 5],
+    ["We will not be Saved/ We are Jaguars", 5],
+    ["October Man", 4],
+    ["All There is to Know About Love", 3],
+    ["Small Bodies Of Water", 4],
+    ["Girls Play Dead", 5],
+    ["Chess", 4],
+    ["True Grit", 5],
+    ["I am Malala", 3],
+    ["Strangers", 4],
+    ["It Starts with Anger", 3],
+    ["Beyond Belief", 4],
+    ["The Fox Hunt", 2],
+    ["Just Kids", 4],
+    ["Watching the Door", 4],
+    ["The Stories of Eva Luna", 3.5],
+    ["In the House of the Interpreter", 4],
+    ["Somebody I Used to Know", 5],
+    ["Piero", 3.5],
+    ["They Called us Exceptional", 4],
+    ["Decolonial Economics", 4],
+    ["The Return", 3.5],
+    ["Memoirs of a Geisha", 5],
+    ["Dorian Gray", 3.5],
+    ["Private revolutions", 5],
+    ["Three Cups of Tea", 3],
+    ["Stones to Schools", 3],
+    ["Braiding Sweet Grass", 5],
+    ["Everything I Know About Love", 4],
+    ["I'm Glad my Mom Died", 4.5],
+    ["Crying in H-Mart", 5],
+    ["House of Sticks", 4.5],
+    ["Mango House", 3],
+    ["Fahrenheit 451", 4],
+    ["1984", 4.5],
+    ["Siddhartha", 4],
+    ["Into the Wild", 4],
+    ["The hate you Give", 4],
+    ["The Glass Castle", 4.5],
+    ["The Bell Jar", 5],
+    ["Belonging", 3],
+    ["Love Does", 3],
+    ["Farmer and the Obstetrician", 4],
+    ["First they killed my Father", 5],
+    ["Wild ginger", 4],
+    ["The boy in the Striped Pyjamas", 3],
+    ["House of the Spirits", 4],
+    ["Pride and Prejudice", 3],
+    ["Great Expectations", 3],
+    ["Cold Mountain", 3],
+    ["The Things they Carried", 4],
+    ["The Joy Luck Club", 3],
+    ["The Woman Warrior", 3.5],
+    ["Good man of nanking", 4],
+    ["A village with my Name", 4.5],
+    ["Girls in Pieces", 4.5],
+    ["Girl, Interrupted", 4.5],
+    ["Lord of the Flies", 3],
+    ["Gone Girl", 4],
+    ["The Giver", 3],
+    ["To Kill a Mockingbird", 3.5],
+    ["The Great Gatsby", 3.5],
+    ["Animal Farm", 4],
+    ["I know why the Caged Birds sing", 4],
+    ["Night", 3],
+    ["Educated", 4],
+    ["Becoming Michelle Obama", 4]
+];
+
 // sticky notes on the cork board: [colour, text, tilt in degrees]
 const NOTES = [
     ["#cdf1c3", "~Speak Mandarin!<br><br>~Practice French!", -3],
     ["#c3eaf1", "Encourage others to go bike packing?", 2],
     ["#f1e7c3", "Get a Job", -1],
     ["#ddc3f1", "Coding/ Building?", 3],
-    ["#c3eaf1", "Support Local Businesses #SaveGreatDane", -2],
+    ["#c3eaf1", "Support Local Businesses #SaveGreatDane Change.org/ savegreatdane", -2],
     ["#f1c3ee", "Art!<br><br>Animating!<br><br>Drawing!", 1]
 ];
 
@@ -50,8 +127,8 @@ const esc = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 // Pop-ups, keyed by name. title = heading, kicker = small line under it, body = HTML
 const POPUPS = {
     music: {
-        title: "On repeat",
-        kicker: "Recently played, straight from my queue.",
+        title: "Albums I Love",
+        kicker: "Currently loving UK Post-Punk, French Pop, Jazz, and New Wave.",
         body: () => `
             <div class="shelf" id="shelf" tabindex="0" aria-label="Albums">
                 ${ALBUMS.map(([album, artist], i) => `
@@ -94,34 +171,36 @@ const POPUPS = {
     },
     travel: {
         title: "London to Vancouver",
-        kicker: "Seat 9A, window, obviously.",
+        kicker: "Home base is Vancouver, Canada.",
         body: () => `
             <div class="route">LDN<i aria-hidden="true"></i>YVR</div>
-            <p>Home base is <b>Vancouver, Canada</b>. London is where I studied global education systems at UCL's Institute of Education.</p>
-            ${tbd("the next place on the list.")}`
+            <p>I am lucky to have had the opportunity to travel and live in so many different places. But now I am looking to get settled and working on community projects I care about! </p>`
     },
     code: {
-        title: "Coding / building?",
-        kicker: "My laptop, and the stickers that tell you where I've been.",
+        title: "I love my computer!",
+        kicker: "Honestly I love doing computer time, learning new things, and .",
         body: () => `
             <p>The newest thing on my to do list. This website is the first build.</p>
             <p>That <b>agora cafe</b> sticker is from <a href="work.html">Agora</a>, my community work, and the blue one says <b>Think Globally, Act Locally</b>.</p>
             ${tbd("the story behind the other stickers.")}`
     },
     read: {
-        title: "Reading + writing",
-        kicker: "In my free time.",
-        body: () => tbd("what you're reading right now, and what you're writing.")
+        title: "Some Books I've Enjoyed",
+        kicker: "I am a lover of memoirs, history, and trying to read more novels.",
+        body: () => `
+            <p class="list-head"><b>Books I've read</b><small>${BOOKS.length} books</small></p>
+            <ol class="books" tabindex="0" aria-label="Books I've read, with my ratings">
+                ${BOOKS.map(([title, rating]) => `
+                    <li>
+                        <span class="book-title">${esc(title)}</span>
+                        <span class="rating" aria-label="${rating} out of 5">${rating}/5</span>
+                    </li>`).join("")}
+            </ol>`
     },
     move: {
-        title: "Yoga, running, and a good old backyard adventure!",
+        title: "Yoga, running, gymming, and a good old backyard adventure!",
         kicker: "These shoes have done all three.",
-        body: () => tbd("a favourite run, trail or backyard adventure.")
-    },
-    snack: {
-        title: "Trail snacks",
-        kicker: "Everything at the bottom of the bag.",
-        body: () => tbd("your go-to snacks. The apple core can stay.")
+    
     }
 };
 
@@ -136,16 +215,16 @@ const ITEMS = [
     { picture: "laptop",  popup: "code",   label: "laptop",             desktop: [22, 27, 24, -8],   phone: [32, 12, 54] },
     { picture: "airpods", popup: "music",  label: "music",              desktop: [49, 13, 10, 4],    phone: [78, 10, 24] },
     { picture: "cat",     popup: "cat",    label: "now spinning",       desktop: [66, 20, 9, 8],     phone: [80, 24, 24] },
-    { picture: "choc2",   popup: "snack",  label: "snacks",             desktop: [91, 16, 7, -12],   phone: [88, 58, 14] },
+    { picture: "choc2",   popup: "snack",  label: "...i love chocolate...",             desktop: [91, 16, 7, -12],   phone: [88, 58, 14] },
     { picture: "bottle",  popup: "bike",   label: "bike packing",       desktop: [80, 45, 8.5, 14],  phone: [16, 33, 18] },
-    { picture: "choc1",   popup: "snack",  label: "snacks",             desktop: [7, 44, 5, 10],     phone: [10, 52, 12] },
+    { picture: "choc1",   popup: "snack",  label: "mandatory chocolate",             desktop: [7, 44, 5, 10],     phone: [10, 52, 12] },
     { picture: "cloud",   popup: "todo",   label: "to do...",           desktop: [22, 53, 5, -4],    phone: [33, 62, 12] },
-    { picture: "fish",    popup: "todo",   label: "to do...",           desktop: [14, 68, 11, -6],   phone: [20, 72, 28] },
-    { picture: "choc3",   popup: "snack",  label: "snacks",             desktop: [31, 48, 5, 18],    phone: [48, 30, 11] },
+    { picture: "fish",    popup: "todo",   label: "recently I have loved driving fish",           desktop: [14, 68, 11, -6],   phone: [20, 72, 28] },
+    { picture: "choc3",   popup: "snack",  label: "chocolate always",             desktop: [31, 48, 5, 18],    phone: [48, 30, 11] },
     { picture: "ticket",  popup: "travel", label: "boarding pass",      desktop: [34, 76, 7.5, -66], phone: [82, 43, 15] },
-    { picture: "choc4",   popup: "snack",  label: "snacks",             desktop: [64, 57, 3.5, 0],   phone: [60, 79, 8] },
+    { picture: "choc4",   popup: "snack",  label: "...chocolate",             desktop: [64, 57, 3.5, 0],   phone: [60, 79, 8] },
     { picture: "book",    popup: "read",   label: "reading",            desktop: [69, 74, 11, 10],   phone: [78, 71, 27] },
-    { picture: "apple",   popup: "snack",  label: "snacks",             desktop: [51, 86, 7.5, 12],  phone: [20, 90, 19] },
+    { picture: "apple",   popup: "snack",  label: "Apples are the most tactical fruit",             desktop: [51, 86, 7.5, 12],  phone: [20, 90, 19] },
     { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [59, 93, 2.6, 30],  phone: [44, 81, 7] },
     { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [44, 90, 2.3, -40], phone: [51, 95, 6] },
     { picture: "shoes",   popup: "move",   label: "running shoes",      desktop: [86, 80, 16, -4],   phone: [66, 90, 42] }
@@ -166,9 +245,12 @@ const phone = matchMedia("(max-width: 700px)");
 itemsEl.innerHTML = ITEMS.map((item, i) => {
     const [x, y, w, r] = item.desktop;
     const [mx, my, mw] = item.phone;
-    const popupAttrs = item.popup ? `data-popup="${item.popup}" aria-haspopup="dialog"` : "";
+    // only items whose pop-up exists in POPUPS open one; the others just show their label
+    const hasPopup = item.popup && POPUPS[item.popup];
+    const popupAttrs = hasPopup ? `data-popup="${item.popup}" aria-haspopup="dialog"` : "";
+    const kind = item.popup ? "labelled" : "spinner";      // the star (no popup at all) spins
     return `
-        <button type="button" class="item" ${popupAttrs} data-tag="${item.label}" aria-label="${item.label}" tabindex="-1"
+        <button type="button" class="item ${kind}" ${popupAttrs} data-tag="${item.label}" aria-label="${item.label}" tabindex="-1"
             style="--i:${i}; --x:${x}; --y:${y}; --w:${w}; --r:${r}; --mx:${mx}; --my:${my}; --mw:${mw}">
             <img src="${IMG}${item.picture}.webp" alt="" draggable="false">
         </button>`;
@@ -198,7 +280,8 @@ bag.addEventListener("click", () => setOpen(!isOpen));
 function openPop(item) {
     const card = POPUPS[item.dataset.popup];
     lastItem = item;
-    popContent.innerHTML = `<h2 id="pop-title">${card.title}</h2><p class="k">${card.kicker}</p>${card.body()}`;
+    // body is optional: a pop-up can be just a title and kicker
+    popContent.innerHTML = `<h2 id="pop-title">${card.title}</h2><p class="k">${card.kicker}</p>${card.body ? card.body() : ""}`;
     pop.hidden = false;
 
     // place it beside the item, kept inside the window (on phones CSS turns it into a bottom sheet)
@@ -235,7 +318,7 @@ function spinStar(item) {
 
 function activate(item) {
     if (item.dataset.popup) openPop(item);
-    else spinStar(item);
+    else if (item.classList.contains("spinner")) spinStar(item);
 }
 
 popClose.addEventListener("click", closePop);

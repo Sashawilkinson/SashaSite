@@ -16,13 +16,13 @@ const ROLES = {
         name: "Designer + Marketing",
         where: "Aahana's",
         soul: "It started with offering to help on a slow day.",
-        stats: ["<$110K → $400K sales", "stocked across the USA", "all New England Whole Foods"]
+        stats: ["Managing communications", "stocked across the USA", "designing multiple iterations"]
     },
     educator: {
         name: "Educator",
         where: "Ages 5 to adult",
-        soul: "I love learning, teaching, and working with students.",
-        stats: ["youngest instructor at 16", "camp featured in Forbes 30 Under 30", "TA at UBC"]
+        soul: "Learning is a two way street.",
+        stats: ["teaching since 16 years old", "supporting systems and teachers","educating for an evolving world"]
     },
     learner: {
         name: "Learner + Researcher",
@@ -35,24 +35,28 @@ const ROLES = {
 // a dashed "To write:" box for parts of a story that still need writing
 const tbd = text => `<p class="tbd"><b>To write:</b> ${text}</p>`;
 
+// a picture inside a story, with a caption under it
+const pic = (src, alt, caption) =>
+    `<figure class="story-pic"><img src="images/work/${src}" alt="${alt}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+
 const STORIES = [
     {
-        r: "educator", n: 1, when: "school",
+        r: "educator", n: 1, when: "2018",
         t: "Finding my love for teaching",
         tease: "Tutoring maths and joining Best Buddies.",
         b: `<p>I tutored maths to younger students and joined Best Buddies, working with special abilities peers and building lasting friendships.</p><p>Doing this I first learned that I love learning, teaching, and working with students.</p>`
     },
     {
-        r: "design", n: 2, when: "high school",
-        t: "Helping out",
-        tease: "A frazzled customer at the ice cream shop needed a poster.",
-        b: `<p>In high school, I worked in an ice cream shop. One day, someone came in a bit frazzled, trying to create a poster for their new company.</p><p>It was a slow day, so I offered to help. The next week they came back and asked for help designing something else. I kept helping out with miscellaneous graphics, designs, and tasks.</p><p class="big">My first marketing and design job, for a company whose mission I actually believed in!</p>`
+        r: "design", n: 2, when: "2022",
+        t: "Started with a poster",
+        tease: "The owner of the ice cream shop I worked at needed help with designing some posters.",
+        b: `<p>The owner of the ice cream shop I worked at needed help with designing some posters. </p><p>It was a slow day, so I offered to help. The next week they came back and asked for help designing something else. I kept helping out with miscellaneous graphics, designs, and tasks, then I had a job.</p><p class="big">My first marketing and design job, for a company whose mission I actually believed in!</p>${pic("aahanas-design1.webp", "Four Aahana's rice and lentil bowls in the original packaging: dark patterned cups with bright pink, green, blue and orange labels.", "The original design.")}`
     },
     {
-        r: "educator", n: 3, when: "age 16",
+        r: "educator", n: 3, when: "2018-2024",
         t: "Teaching more formally",
-        tease: "The youngest instructor at a camp later featured in Forbes 30 Under 30.",
-        b: `<p>At 16 I started as the youngest instructor, teaching public speaking, debate and Model UN to students aged 8 to 14 at a local summer camp that went on to be featured in Forbes 30 Under 30.</p><p>Working at an up-and-coming afterschool enrichment program was not easy. New staff needed to be trained, resources needed to be designed, and curriculum needed to be developed.</p><p class="big">This is what I did.</p>`
+        tease: "The youngest member at Lumos Debate, later featured in Forbes 30 Under 30 (2019).",
+        b: `<p>At 16 I started as the youngest instructor, teaching research and writing skills, public speaking, PF debate, and Model UN to students aged 8 to 14 at a local summer camp.</p><p>Working at an up-and-coming afterschool enrichment program was not easy. New staff needed to be trained, resources needed to be designed, and curriculum needed to be developed.</p><p class="big">This is where I first gained experience working on a small team as the company began to grow.</p>`
     },
     {
         r: "educator", n: 4, when: "COVID, then Canada",
@@ -64,16 +68,16 @@ const STORIES = [
         r: "design", n: 5, when: "2022 to 2025",
         t: "A team of two, across time zones",
         tease: "Growing sales from under $110K to $400K.",
-        b: `<p>Connecting through calls across time zones, we made a small team. The two of us worked with other small businesses, customers, influencers, and retailers, doing whatever needed to get done to get the product placed.</p><p class="big">Sales grew from under US$110,000 (2022) to US$400,000 (2025).</p>`
+        b: `<p>Connecting through calls across time zones, we made a small team. The two of us worked with other small businesses, customers, influencers, and retailers, doing whatever needed to get done to get the product placed.</p><p class="big">Sales grew from under US$110,000 (2022) to US$400,000 (2025).</p>${pic("aahanas-design2.webp", "Four Aahana's Lentil Bowls in the second design, with \"Lentil Bowl\" in large letters on each brightly coloured label.", "Brighter, highlighting the lentils, and targeted more towards the American natural foods market.")}`
     },
     {
-        r: "educator", n: 6, when: "UBC",
-        t: "Helping other teachers",
+        r: "educator", n: 6, when: "UBC, 2024",
+        t: "Enjoying teaching in a more academic setting",
         tease: "Teaching assistant for project analysis and MEL report writing.",
         b: `<p>But I wanted to keep teaching. So I became a Teaching Assistant on development project analysis and Monitoring, Evaluation, and Learning (MEL) report writing at UBC.</p><p>Here I learned that I liked working with undergraduate students and in a more academic setting.</p>`
     },
     {
-        r: "educator", n: 7, when: "senior educator",
+        r: "educator", n: 7, when: "Senior Educator, 2025",
         t: "The hardest classroom",
         tease: "20 kids, one educator, very little support.",
         b: `<p>Knowing that I loved teaching students aged 8 to adult, I wanted to try something new: Senior Educator at an educational camp, working with students aged 5 to 10.</p><p>That was HARRDDD. Kids are cute, but 20 kids with one educator, one support staff and very little support is quite difficult.</p><p>It did not matter how hard we worked. If the resources are not there, parents are not on the same page, and the curriculum does not fit the age group, it is very difficult to make actual learning happen.</p>`
@@ -86,9 +90,9 @@ const STORIES = [
         b: `<p>To work on a systemic level, I needed to learn more about education systems and talk to real teachers.</p><p>That took me to University College London's Institute of Education. There, I worked with peers who had spent years in education around the world, while studying global education systems and higher education in formal settings.</p>`
     },
     {
-        r: "educator", n: 9, when: "UCL",
-        t: "Teaching economics differently",
-        tease: "Tutoring neurodivergent students who were told they wouldn't understand it.",
+        r: "educator", n: 9, when: "London, 2026",
+        t: "Teaching differently",
+        tease: "Learning with neurodivergent and students from margialised backgrouds who were told they wouldn't understand.",
         b: `<p>Simultaneously, I began work as an undergraduate economics tutor, working with diverse neurodivergent students on micro and macroeconomic foundations. Students who questioned everything and thought differently encouraged me to teach differently.</p><p>Seeing students who were told they "would not understand it" go beyond understanding to critiquing and excelling was one of the most gratifying experiences I've had as an educator.</p><p>I wondered if I would not have been the only female student of color in my economics courses if introductory teaching were more approachable and inclusive.</p>`
     },
     {
@@ -107,7 +111,7 @@ const STORIES = [
         r: "design", n: 12, when: "today",
         t: "Building the brand",
         tease: "Now stocked across the USA and in all New England Whole Foods.",
-        b: `<p>I got the opportunity to collaborate on product development, design, brand narrative, design-kit assets, and the marketing approach.</p><p class="big">A product now stocked across the USA, and in all New England Whole Foods!</p><p>I have since passed the torch to someone new, and you'll still find me helping out in the background or at events &lt;3</p><p><a href="https://www.instagram.com/aahanas_naturals/">@aahanas_naturals</a></p>`
+        b: `<p>I got the opportunity to collaborate on product development, design, brand narrative, design-kit assets, and the marketing approach.</p>${pic("aahanas-design3.webp", "Four Aahana's Sprouted Power Bowls in the final design: teal cups with coloured lids, jungle illustrations and a photo of each bowl.", "The final, cleaner design.")}<p class="big">A product now stocked across the USA, and in all New England Whole Foods!</p><p>I have since passed the torch to someone new, and you'll still find me helping out in the background or at events &lt;3</p><p><a href="https://www.instagram.com/aahanas_naturals/">@aahanas_naturals</a></p>`
     },
     {
         r: "community", n: 13, when: "now",
