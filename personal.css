@@ -1,0 +1,541 @@
+/* Personal page. Loaded after style.css, which gives the font, background,
+   dotted grid, page width, header and colours (--ink, --olive, --sage, --cream, --light). */
+
+.personal-page {
+    --chip: #a39b9a;         /* grey hover labels, as on the work page */
+    --chip-ink: #7e1a12;
+    --soft: #6d5f5a;         /* quieter text */
+    --ease-out: cubic-bezier(0.6, 0, 0.2, 1);
+    --overshoot: cubic-bezier(0.3, 1.35, 0.5, 1);
+
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+}
+
+.personal-page button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.personal-page :focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 4px;
+}
+
+#pop :focus-visible {
+    outline-color: var(--cream);     /* red would vanish on the olive card */
+}
+
+/* ---------- Stage: the backpack, then the collage ---------- */
+#stage {
+    position: relative;
+    height: calc(100svh - 70px);
+    min-height: 520px;
+    transition: height 0.7s var(--ease-out);
+}
+
+.open #stage {
+    height: max(calc(100svh - 70px), 58vw);
+    margin-bottom: 60px;             /* room for the tip */
+}
+
+#bag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    height: min(78%, 120vw);
+    aspect-ratio: 523 / 693;
+    transform: translate(-50%, -50%);
+    transition: height 0.7s var(--ease-out), top 0.7s var(--ease-out);
+}
+
+#bag img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.2));
+    animation: bob 4s ease-in-out infinite;
+}
+
+#bag:hover img {
+    animation: wiggle 0.5s ease-in-out;
+}
+
+.open #bag {
+    height: min(32%, 40vw);
+    top: 51%;
+}
+
+.open #bag img {
+    animation: none;
+}
+
+/* "pack it back up" label once it's open */
+#bag::after {
+    content: attr(data-tag);
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 6px);
+    padding: 2px 8px;
+    background: var(--chip);
+    border-radius: 4px;
+    color: var(--chip-ink);
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.open #bag:hover::after,
+.open #bag:focus-visible::after {
+    opacity: 1;
+}
+
+#hint {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(10px, 3vh, 30px);
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--ink);
+    font: 700 clamp(18px, 2.2vw, 26px) / 1 'Pixelify Sans', monospace;
+    font-variant-ligatures: none;
+    white-space: nowrap;
+    transition: opacity 0.4s;
+}
+
+#hint span {
+    display: inline-block;
+    animation: bounce 1.6s ease-in-out infinite;
+}
+
+.open #hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* sits just below the collage, so items never cover it */
+#tip {
+    position: absolute;
+    top: 100%;
+    left: clamp(16px, 2vw, 32px);
+    right: clamp(16px, 2vw, 32px);
+    margin: 8px 0 0;
+    color: var(--soft);
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.4s 1s;
+}
+
+.open #tip {
+    opacity: 1;
+}
+
+/* ---------- Collage items ----------
+   Packed: hidden in the middle, tiny. Open: fly to --x / --y, one after another (--i). */
+.item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    /* at least 44px to tap, even for the tiny almonds */
+    width: max(44px, calc(var(--w) * 1vw));
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%) rotate(0) scale(0.15);
+    opacity: 0;
+    visibility: hidden;
+    touch-action: none;              /* lets items be dragged on touch screens */
+    transition:
+        left 0.8s var(--overshoot),
+        top 0.8s var(--overshoot),
+        transform 0.8s var(--overshoot),
+        opacity 0.3s,
+        visibility 0s 0.8s;
+    transition-delay: calc(var(--i) * 45ms);
+}
+
+.item img {
+    display: block;
+    width: calc(var(--w) * 1vw);
+    flex: none;
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.18));
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform 0.25s, filter 0.25s;
+}
+
+.open .item {
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg));
+    opacity: 1;
+    visibility: visible;
+    transition-delay:
+        calc(var(--i) * 45ms),
+        calc(var(--i) * 45ms),
+        calc(var(--i) * 45ms),
+        calc(var(--i) * 45ms),
+        0s;
+}
+
+/* hover / focus: lift and show the grey label */
+.item[data-popup]:hover img,
+.item[data-popup]:focus-visible img {
+    transform: scale(1.08) translateY(-4px);
+    filter: drop-shadow(6px 14px 10px rgba(0, 0, 0, 0.29));
+}
+
+.item[data-popup]::after {
+    content: attr(data-tag);
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 4px) rotate(calc(var(--r) * -1deg));   /* label stays level */
+    padding: 3px 9px;
+    background: var(--chip);
+    border-radius: 4px;
+    color: var(--chip-ink);
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.item[data-popup]:hover::after,
+.item[data-popup]:focus-visible::after {
+    opacity: 1;
+}
+
+.item.drag {
+    z-index: 4;
+    cursor: grabbing;
+    transition: none !important;
+}
+
+.item.spin img {
+    animation: spin 1s var(--overshoot);
+}
+
+/* ---------- Pop-up card ---------- */
+#pop {
+    position: fixed;
+    z-index: 10;
+    width: min(440px, calc(100vw - 24px));
+    max-height: min(78svh, 640px);
+    overflow: auto;
+    padding: 20px 22px 22px;
+    background: var(--olive);
+    border-radius: 6px;
+    color: var(--light);
+    box-shadow: 6px 6px 0 var(--ink), 0 20px 50px rgba(0, 0, 0, 0.3);
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    animation: pop-in 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+#pop[hidden] {
+    display: none;
+}
+
+#pop h2 {
+    margin: 0 40px 6px 0;
+    color: var(--cream);
+    font: 700 clamp(26px, 3vw, 34px) / 1.05 'Pixelify Sans', monospace;
+    font-variant-ligatures: none;    /* its "fi" ligature looks like an "A" */
+}
+
+#pop .k {
+    margin: 0 0 14px;
+    color: var(--sage);
+    font-size: 14px;
+}
+
+#pop p {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+}
+
+#pop b {
+    color: var(--cream);
+    font-weight: 700;
+}
+
+#pop a {
+    color: var(--cream);
+}
+
+#pop-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    color: var(--sage);
+    font-size: 26px;
+    line-height: 1;
+}
+
+#pop-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* "To write:" placeholder boxes */
+#pop .tbd {
+    padding: 9px 11px;
+    border: 1.5px dashed var(--sage);
+    border-radius: 4px;
+    color: var(--sage);
+    font-size: 13.5px;
+}
+
+/* album shelf */
+.shelf {
+    display: flex;
+    gap: 12px;
+    margin: 0 -2px;
+    padding: 4px 2px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--sage) transparent;
+}
+
+.shelf figure {
+    flex: none;
+    width: 112px;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.shelf img {
+    display: block;
+    width: 112px;
+    height: 112px;
+    border-radius: 3px;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s;
+}
+
+.shelf figure:hover img {
+    transform: rotate(-3deg) scale(1.04);
+}
+
+.shelf figcaption {
+    margin-top: 7px;
+    color: var(--cream);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.shelf figcaption span {
+    display: block;
+    color: var(--sage);
+}
+
+.arrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#pop .arrows button {
+    min-width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--sage);
+    border-radius: 3px;
+    color: var(--sage);
+    font-size: 18px;
+}
+
+#pop .arrows button:hover {
+    background: var(--sage);
+    color: var(--olive);
+}
+
+.arrows small {
+    margin-left: auto;
+    color: var(--sage);
+    font-size: 13px;
+}
+
+/* spinning record */
+.vinyl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 4px 0 14px;
+}
+
+.record {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(#151515 0 2px, #262626 2px 4px);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
+    animation: spin 3.5s linear infinite;
+}
+
+.record img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+}
+
+/* cork board with sticky notes */
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 16px 12px;
+    margin: 4px 0 12px;
+    padding: 16px 12px 12px;
+    background: #c6ad97;
+    border: 9px solid #68482c;
+    border-radius: 3px;
+}
+
+.note {
+    position: relative;
+    padding: 16px 10px 12px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.35;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.13);
+    transform: rotate(var(--tilt));
+    transition: transform 0.2s;
+}
+
+.note:hover {
+    transform: rotate(0) scale(1.05);
+}
+
+/* push pin */
+.note::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 18px;
+    height: 26px;
+    margin-left: -9px;
+    background: url(images/personal/pin.webp) center / contain no-repeat;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    margin: 2px 0 12px;
+    border-radius: 4px;
+}
+
+/* LDN - - ✈ - - YVR */
+.route {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 14px;
+    color: var(--cream);
+    font: 700 22px / 1 'Pixelify Sans', monospace;
+}
+
+.route i {
+    position: relative;
+    flex: 1;
+    border-top: 2px dashed var(--sage);
+}
+
+.route i::after {
+    content: "✈";
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    color: var(--sage);
+    font-size: 18px;
+    font-style: normal;
+    animation: fly 3s ease-in-out infinite;
+}
+
+/* ---------- Animations ---------- */
+@keyframes bob {
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes wiggle {
+    25% { transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pop-in {
+    from { transform: scale(0.6); opacity: 0; }
+}
+
+@keyframes fly {
+    0%   { left: 5%; }
+    50%  { left: 85%; }
+    100% { left: 5%; }
+}
+
+/* ---------- Phones: phone positions, taller collage, bottom-sheet pop-up ---------- */
+@media (max-width: 700px) {
+    .open #stage {
+        height: 200vw;
+    }
+
+    .item {
+        width: max(44px, calc(var(--mw) * 1vw));
+    }
+
+    .item img {
+        width: calc(var(--mw) * 1vw);
+    }
+
+    .open .item {
+        left: calc(var(--mx) * 1%);
+        top: calc(var(--my) * 1%);
+    }
+
+    .open #bag {
+        height: 20%;
+        top: 50%;
+    }
+
+    #pop {
+        top: auto !important;
+        right: 12px;
+        bottom: 12px;
+        left: 12px !important;
+        width: auto;
+        max-height: 72svh;
+    }
+}
+
+/* ---------- No motion for people who ask for less ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .personal-page *,
+    .personal-page *::before,
+    .personal-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

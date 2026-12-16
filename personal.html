@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal | Sasha Wilkinson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="personal.css">
+</head>
+<body class="personal-page">
+    <!-- same header as index.html and work.html -->
+    <div class="wrap">
+        <nav class="site-nav">
+            <a class="site-name" href="index.html">Sasha Wilkinson</a>
+            <span class="site-links">
+                <a href="index.html">home</a>
+                <a href="work.html">work</a>
+                <a href="personal.html" aria-current="page">personal</a>
+            </span>
+        </nav>
+    </div>
+
+    <!-- the backpack; clicking it spills the collage out (items are added by personal.js) -->
+    <main id="stage">
+        <button type="button" id="bag" aria-expanded="false" aria-label="Open my backpack" data-tag="pack it back up">
+            <img src="images/personal/backpack.webp" alt="My pink backpack">
+        </button>
+        <p id="hint"><span>open my backpack</span></p>
+        <div id="items"></div>
+        <p id="tip">Hover to peek, click to open. Drag things around to make your own mess.</p>
+    </main>
+
+    <!-- pop-up card, filled in by personal.js -->
+    <section id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-title" hidden>
+        <button type="button" id="pop-close" aria-label="Close">×</button>
+        <div id="pop-content"></div>
+    </section>
+
+    <script src="personal.js"></script>
+</body>
+</html>
