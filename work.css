@@ -105,7 +105,7 @@
 .lens h2 {
     flex-basis: 100%;                /* own line, so the buttons always sit below it */
     margin: 0;
-    font: 400 clamp(26px, 4vw, 40px) / 1.05 'Pixelify Sans', monospace;
+    font: 400 clamp(30px, 4.6vw, 46px) / 1.05 'Shadows Into Light', cursive;
 }
 
 #as {
@@ -194,7 +194,7 @@
 .col h3 {
     margin: 0 0 10px;
     color: var(--ink);
-    font: 400 clamp(26px, 3vw, 34px) / 1.1 'Pixelify Sans', monospace;
+    font: 400 clamp(30px, 3.4vw, 38px) / 1.1 'Shadows Into Light', cursive;
 }
 
 .where {
@@ -349,7 +349,7 @@
 
 .body .big {
     color: var(--ink);
-    font: 400 22px / 1.25 'Pixelify Sans', monospace;
+    font: 400 26px / 1.25 'Shadows Into Light', cursive;
 }
 
 /* "To write:" placeholder boxes */
@@ -417,7 +417,7 @@
     display: block;
     margin: 0 0 6px;
     color: var(--ink);
-    font: 400 13px / 1 'Pixelify Sans', monospace;
+    font: 400 16px / 1 'Shadows Into Light', cursive;
 }
 
 .dim {
@@ -448,7 +448,7 @@
 .mani h2 {
     margin: 0 0 6px;
     color: var(--cream);
-    font: 400 clamp(28px, 4vw, 42px) / 1.05 'Pixelify Sans', monospace;
+    font: 400 clamp(32px, 4.6vw, 48px) / 1.05 'Shadows Into Light', cursive;
 }
 
 .mani .k {
@@ -475,7 +475,7 @@
     display: block;
     margin-bottom: 4px;
     color: var(--cream);
-    font: 400 18px / 1.25 'Pixelify Sans', monospace;
+    font: 400 21px / 1.25 'Shadows Into Light', cursive;
 }
 
 /* ---------- Footer ---------- */
@@ -571,7 +571,7 @@
     }
 }
 
-/* Pixelify's "fi" ligature looks like an "A", so turn ligatures off.
+/* (Left from the old pixel font, whose "fi" ligature looked like an "A".)
    Kept last: the font shorthands above would otherwise reset it. */
 .lens h2,
 .col h3,
@@ -650,7 +650,7 @@
 .coming-soon .cs-title {
     margin-bottom: 4px;
     color: var(--ink);
-    font: 400 22px / 1.2 'Pixelify Sans', monospace;
+    font: 400 26px / 1.2 'Shadows Into Light', cursive;
     font-variant-ligatures: none;
 }
 

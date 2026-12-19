@@ -105,7 +105,7 @@
     transform: translateX(-50%);
     margin: 0;
     color: var(--ink);
-    font: 700 clamp(18px, 2.2vw, 26px) / 1 'Pixelify Sans', monospace;
+    font: 400 clamp(22px, 2.6vw, 30px) / 1 'Shadows Into Light', cursive;
     font-variant-ligatures: none;
     white-space: nowrap;
     transition: opacity 0.4s;
@@ -251,8 +251,8 @@
 #pop h2 {
     margin: 0 40px 6px 0;
     color: var(--cream);
-    font: 700 clamp(26px, 3vw, 34px) / 1.05 'Pixelify Sans', monospace;
-    font-variant-ligatures: none;    /* its "fi" ligature looks like an "A" */
+    font: 400 clamp(30px, 3.4vw, 38px) / 1.05 'Shadows Into Light', cursive;
+    font-variant-ligatures: none;
 }
 
 #pop .k {
@@ -494,7 +494,7 @@
     gap: 10px;
     margin: 6px 0 14px;
     color: var(--cream);
-    font: 700 22px / 1 'Pixelify Sans', monospace;
+    font: 400 26px / 1 'Shadows Into Light', cursive;
 }
 
 .route i {
