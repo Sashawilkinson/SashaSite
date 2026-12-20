@@ -458,24 +458,45 @@
 
 .mani ol {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 18px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* each goal is a cream card */
 .mani li {
-    padding-top: 10px;
-    border-top: 3px solid var(--sage);
-    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 20px 22px;
+    border-radius: 4px;
+    background: var(--cream);
+    box-shadow: 4px 4px 0 var(--sage);
 }
 
+/* the big handwritten number at the top */
+.mani .num {
+    color: var(--ink);
+    font: 400 46px / 1 'Shadows Into Light', cursive;
+}
+
+/* the goal's title */
 .mani li b {
     display: block;
-    margin-bottom: 4px;
-    color: var(--cream);
-    font: 400 21px / 1.25 'Shadows Into Light', cursive;
+    margin: 8px 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed rgba(168, 34, 26, .35);
+    color: var(--ink);
+    font: 400 24px / 1.2 'Shadows Into Light', cursive;
+}
+
+/* the one-line explanation */
+.mani li p {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.55;
 }
 
 /* ---------- Footer ---------- */
