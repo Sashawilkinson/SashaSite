@@ -103,7 +103,7 @@
 }
 
 .lens h2 {
-    flex-basis: 100%;                /* own line, so the buttons always sit below it */
+    flex: 1 1 auto;                  /* shares the top line with the view switch */
     margin: 0;
     font: 400 clamp(30px, 4.6vw, 46px) / 1.05 'Shadows Into Light', cursive;
 }
@@ -117,6 +117,8 @@
 }
 
 .roles {
+    order: 2;                        /* drawn after the switch, on its own line */
+    flex-basis: 100%;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -177,7 +179,7 @@
 /* ---------- Chapters view: one column per role ---------- */
 #chapters {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     padding: 34px 0 10px;
     /* every column has a red rule on its left; shifting the grid left and
        clipping it hides the rule on whichever column starts a row */
@@ -253,7 +255,7 @@
     display: block;
     width: 100%;
     min-height: 44px;
-    padding: 12px 14px;
+    padding: 10px 12px;
     background: var(--chip);
     border: 0;
     border-radius: 4px;
@@ -271,8 +273,8 @@
 .card .t {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 16px;
+    gap: 8px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -289,7 +291,7 @@
 .card .when {
     display: block;
     margin-top: 2px;
-    font-size: 12.5px;
+    font-size: 11.5px;
     opacity: 0.85;
 }
 
@@ -681,4 +683,172 @@
     width: 64px;
     height: auto;
     margin: 6px 0 4px;
+}
+
+/* a short note shown instead of stories (e.g. Artist + Writer) */
+.note-box {
+    padding: 16px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--sage);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.note-box p {
+    margin: 0;
+}
+
+.note-box .nb-title {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font: 400 26px / 1.2 'Shadows Into Light', cursive;
+    font-variant-ligatures: none;
+}
+
+/* short points under a role (e.g. why I draw) */
+.details {
+    margin: 0 0 16px;
+}
+
+.details div {
+    padding: 0 0 10px 12px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--sage);
+}
+
+.details dt {
+    color: var(--ink);
+    font: 400 21px / 1.2 'Shadows Into Light', cursive;
+    font-variant-ligatures: none;
+}
+
+.details dd {
+    margin: 2px 0 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* a spot for process shots and collages */
+.process {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1.5px dashed var(--ink);
+    border-radius: 4px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.process p {
+    margin: 0;
+}
+
+.process .nb-title {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font: 400 26px / 1.2 'Shadows Into Light', cursive;
+    font-variant-ligatures: none;
+}
+
+.process a {
+    color: var(--ink);
+}
+
+.process .soon {
+    margin-top: 8px;
+    color: var(--soft);
+    font-style: italic;
+}
+
+/* a link under a role's place name (e.g. Agora's Instagram) */
+.role-link {
+    display: inline-block;
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+/* ---------- Slideshows (Agora photos, art process) ---------- */
+.carousel {
+    margin-top: 14px;
+}
+
+/* the photos sit side by side in a row that scrolls sideways;
+   scroll-snap makes each swipe land neatly on one photo */
+.track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;           /* hide the scrollbar (Firefox) */
+    border-radius: 4px;
+    background: var(--card);
+}
+
+.track::-webkit-scrollbar {
+    display: none;                   /* hide the scrollbar (Chrome, Safari) */
+}
+
+.slide {
+    flex: 0 0 100%;                  /* each photo is exactly as wide as the box */
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;             /* show the whole photo, never crop it */
+    background: var(--card);
+}
+
+.slide figcaption {
+    padding: 6px 8px 8px;
+    color: var(--soft);
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+}
+
+.car-ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.car-ctrl button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.car-ctrl button:hover {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.car-ctrl .count {
+    color: var(--soft);
+    font-size: 12px;
+}
+
+/* the thread while it's being reworked: just the "in progress" box, no line */
+#thread.in-progress {
+    max-width: 420px;
+}
+
+#thread.in-progress::before {
+    display: none;
 }

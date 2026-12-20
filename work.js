@@ -10,12 +10,20 @@ const ROLES = {
         name: "Community Builder",
         logo: { src: "agora-logo.webp", alt: "Agora Cafe logo: a red apple held by two hands" },
         where: "Agora Cafe",
+        link: { href: "https://www.instagram.com/agoracafeubc/", text: "@agoracafeubc on Instagram" },
         soul: "My project child.",
+        // photos = pictures shown at the bottom of the column, side by side
+        photos: [
+            { src: "agora-dinner.webp", alt: "Volunteers in Agora aprons serving food from big pots at a busy community dinner", caption: "Community dinner" },
+            { src: "agora-reopen.webp", alt: "The closed shutters of Agora Cafe under its sign, with a cardboard sign reading Want Agora open? Volunteer, and the @agoracafeubc handle", caption: "Calling for volunteers to reopen Agora" },
+            { src: "agora-new-team.webp", alt: "The larger Agora team, around fifteen people, smiling together in front of a white magnolia tree", caption: "The team that took over when I moved to London" }
+        ],
         stats: [ "community partnerships", "food policy advocacy", "knowledge and resource sharing" ],
     },
     design: {
         name: "Designer + Marketing",
         where: "Aahana's",
+        link: { href: "https://aahanasnaturals.com/", text: "aahanasnaturals.com" },
         soul: "It started with offering to help on a slow day.",
         stats: ["Managing communications", "stocked across the USA", "designing multiple iterations"],
         picture: {
@@ -32,12 +40,43 @@ const ROLES = {
     },
     learner: {
         name: "Learner + Researcher",
-        where: "UCL",
+        where: "UCL & UBC",
         soul: "Getting by is not how I believe innovative solutions form.",
-        stats: ["UCL Institute of Education", "economics + systems"],
+        stats: ["UCL Institute of Education", "UBC Resource Economics", "economics + systems"],
         // true = show "under construction" instead of this role's stories (they stay saved below).
         // Change to false to show them again.
         comingSoon: true
+    },
+    artist: {
+        name: "Artist + Writer",
+        where: "Dry pastel",
+        soul: "Made by hand, kept close.",
+        // details = short points shown under the role, each a title (t) and text (d)
+        details: [
+            { t: "To observe the world around me", d: "From natural landscapes and the environment, to social systems and commentary." },
+            { t: "As a form of communication and teaching", d: "I always have my journal and Pilot G2 pen, to map out and visualise systems with explanations." }
+        ],
+        // note = a short box shown instead of stories
+        note: {
+            title: "Kept offline, on purpose",
+            text: "I've taken my art and writing down from the internet to protect it from scraping and misuse. My favorite mediums are dry pastel and pen."
+        },
+        // process = a spot for process shots and collages (never the finished pieces).
+        // To add pictures, put them in images/work/ and list them, e.g.
+        //   images: [{ src: "process1.webp", alt: "describe the picture" }]
+        process: {
+            title: "Process + collage",
+            text: `I won't post finished pieces, but I'll share the process and collages here, protected with <a href="https://glaze.cs.uchicago.edu/" target="_blank" rel="noopener">Glaze</a>.`,
+            images: [
+                { src: "art-bc-forest.webp", alt: "Three dry pastel studies of BC forest and river, taped to a board beside sticks of pastel", caption: "" },
+                { src: "art-pastel-hawaii.webp", alt: "Four dry pastel landscapes of Hawaiian coastline and sky, spread on a table with pastels and a cup of water", caption: "" },
+                { src: "art-portfolio-pieces.webp", alt: "Portfolio pieces laid out on a studio table: sunsets, a lake, pink flowers and an autumn forest", caption: "" },
+                { src: "art-draft-internals.webp", alt: "Pen drawing in a sketchbook of the stomach and intestines, in black lines over red hatching", caption: "" },
+                { src: "art-draft-harm-reduction.webp", alt: "Rough pen sketch in a sketchbook of a man's face, a draft for a piece on harm reduction", caption: "" },
+                { src: "art-pigment.webp", alt: "Hand-printed pigment banners hanging on a line in a studio workshop", caption: "" },
+                { src: "art-rock-art.webp", alt: "Sand art on a beach: a flower made of pebbles and sticks, with lines drawn in the sand", caption: "" }
+            ]
+        }
     }
 };
 
@@ -126,7 +165,7 @@ const STORIES = [
     {
         r: "community", n: 5, when: "Sept 2022",
         pivot: "Food insecurity, Canada, and community.",
-        t: "Finding community in food",
+        t: "Community in food",
         tease: "Experiencing food insecurity myself, and starting to rescue food.",
         b: `<p>Moving to Canada was a big move, and I experienced food insecurity myself. That is what got me involved in food security, starting close to home by rescuing food from my own workplace.</p><p>It led me to Agora Cafe, a food security initiative, and to a community that gathers around food.</p>`
     },
@@ -193,26 +232,64 @@ function storyCard(story, prefix) {
         </div>`;
 }
 
+// a slideshow: one photo at a time, with arrows (set up by startCarousels below)
+function carousel(photos, label) {
+    return `
+        <div class="carousel" role="region" aria-roledescription="slideshow" aria-label="${label}">
+            <div class="track">
+                ${photos.map((x, i) => `
+                    <figure class="slide" aria-label="${i + 1} of ${photos.length}">
+                        <img src="images/work/${x.src}" alt="${x.alt}" loading="lazy">
+                        ${x.caption ? `<figcaption>${x.caption}</figcaption>` : ""}
+                    </figure>`).join("")}
+            </div>
+            <div class="car-ctrl">
+                <button type="button" class="prev" aria-label="Previous photo">&lsaquo;</button>
+                <span class="count" aria-live="polite">1 / ${photos.length}</span>
+                <button type="button" class="next" aria-label="Next photo">&rsaquo;</button>
+            </div>
+        </div>`;
+}
+
 // Chapters: one column per role
 chaptersEl.innerHTML = roleKeys.map(key => {
     const r = ROLES[key];
     const stories = r.comingSoon
         ? `<div class="coming-soon"><p class="cs-title">Under construction</p><p>New things are coming soon.</p></div>`
+        : r.note
+        ? `<div class="note-box"><p class="nb-title">${r.note.title}</p><p>${r.note.text}</p></div>`
         : STORIES.filter(s => s.r === key).map(s => storyCard(s, "chap")).join("");
     return `
         <div class="col" data-r="${key}">
             <h3>${r.name}</h3>
             ${r.logo ? `<img class="logo" src="images/work/${r.logo.src}" alt="${r.logo.alt}">` : ""}
             <p class="where">${r.where}</p>
+            ${r.link ? `<a class="role-link" href="${r.link.href}" target="_blank" rel="noopener">${r.link.text} &#8599;</a>` : ""}
             <p class="soul">${r.soul}</p>
-            <div class="stats">${r.stats.map(x => `<span class="stat">${esc(x)}</span>`).join("")}</div>
+            ${r.stats ? `<div class="stats">${r.stats.map(x => `<span class="stat">${esc(x)}</span>`).join("")}</div>` : ""}
+            ${r.details ? `<dl class="details">${r.details.map(x => `<div><dt>${x.t}</dt><dd>${x.d}</dd></div>`).join("")}</dl>` : ""}
             ${stories}
+            ${r.process ? `<div class="process">
+                <p class="nb-title">${r.process.title}</p>
+                <p>${r.process.text}</p>
+                ${r.process.images.length
+                    ? carousel(r.process.images, "Process and collage photos")
+                    : `<p class="soon">Coming soon.</p>`}
+            </div>` : ""}
+            ${r.photos ? carousel(r.photos, `${r.where} photos`) : ""}
             ${r.picture ? pic(r.picture.src, r.picture.alt, r.picture.caption) : ""}
         </div>`;
 }).join("");
 
 // The thread: every story in time order, alternating sides
-threadEl.innerHTML = STORIES
+// true = show "in progress" instead of the timeline (the stories stay saved above).
+// Change to false to bring the thread back.
+const THREAD_IN_PROGRESS = true;
+
+if (THREAD_IN_PROGRESS) {
+    threadEl.classList.add("in-progress");
+    threadEl.innerHTML = `<div class="coming-soon"><p class="cs-title">In progress</p><p>The thread is being rewoven. Check back soon.</p></div>`;
+} else threadEl.innerHTML = STORIES
     .filter(s => !ROLES[s.r].comingSoon)     // roles under construction stay off the thread too
     .sort((a, b) => a.n - b.n)
     .map((s, i) => {
@@ -288,3 +365,47 @@ try {
 } catch (err) { /* ignore */ }
 
 render();
+
+// ---------- Slideshows ----------
+// The photos sit in a row that scrolls sideways (so phones can swipe);
+// the arrows and the timer just scroll it one photo at a time.
+const ROTATE_EVERY = 5000;   // milliseconds between automatic turns
+const stillMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll(".carousel").forEach(car => {
+    const track = car.querySelector(".track");
+    const count = car.querySelector(".count");
+    const total = track.children.length;
+    let paused = false;
+    let at = 0;              // which photo is showing (0 = first)
+
+    const show = i => { at = i; count.textContent = `${at + 1} / ${total}`; };
+    const go = i => {
+        show((i + total) % total);
+        track.scrollTo({ left: at * track.clientWidth, behavior: stillMotion ? "auto" : "smooth" });
+    };
+
+    car.querySelector(".prev").addEventListener("click", () => go(at - 1));
+    car.querySelector(".next").addEventListener("click", () => go(at + 1));
+
+    // after a swipe, once the scrolling settles, note which photo it landed on
+    let settle;
+    track.addEventListener("scroll", () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 150);
+    });
+
+    // pause while someone is looking at or using it
+    car.addEventListener("mouseenter", () => paused = true);
+    car.addEventListener("mouseleave", () => paused = false);
+    car.addEventListener("focusin", () => paused = true);
+    car.addEventListener("focusout", () => paused = false);
+    track.addEventListener("touchstart", () => paused = true, { passive: true });
+
+    if (!stillMotion && total > 1) {
+        setInterval(() => {
+            // only turn when it's visible on screen
+            if (!paused && track.clientWidth && !document.hidden) go(at + 1);
+        }, ROTATE_EVERY);
+    }
+});
