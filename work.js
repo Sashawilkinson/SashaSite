@@ -26,11 +26,12 @@ const ROLES = {
         link: { href: "https://aahanasnaturals.com/", text: "aahanasnaturals.com" },
         soul: "It started with offering to help on a slow day.",
         stats: ["Managing communications", "stocked across the USA", "designing multiple iterations"],
-        picture: {
-            src: "aahanas-design3.webp",
-            alt: "Four Aahana's Sprouted Power Bowls in the final design: teal cups with coloured lids, jungle illustrations and a photo of each bowl.",
-            caption: "Aahana's Naturals"
-        }
+        // the packaging designs, newest first, shown as a slideshow at the bottom of the column
+        photos: [
+            { src: "aahanas-design3.webp", alt: "Four Aahana's Sprouted Power Bowls in the final design: teal cups with coloured lids, jungle illustrations and a photo of each bowl.", caption: "The final, cleaner design" },
+            { src: "aahanas-design2.webp", alt: "Four Aahana's Lentil Bowls in a brighter design: dark patterned cups with large pink, blue, green and orange labels reading Lentil Bowl, and the protein amount on each.", caption: "Brighter, highlighting the lentils, for the American natural foods market" },
+            { src: "aahanas-design1.webp", alt: "Four Aahana's rice and lentil bowls in the original packaging: dark patterned cups with bright pink, green, blue and orange labels.", caption: "The original design" }
+        ]
     },
     educator: {
         name: "Educator",

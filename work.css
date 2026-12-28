@@ -909,7 +909,6 @@
     #chapters:not(.solo) .col:hover .process,
     #chapters:not(.solo) .col:has(:focus-visible) .process,
     #chapters:not(.solo) .col:hover .carousel .count,
-    #chapters:not(.solo) .col:hover .slide figcaption,
     #chapters:not(.solo) .col:hover .story-pic figcaption {
         color: var(--light, #ecebe3);
     }
@@ -933,5 +932,37 @@
     #chapters:not(.solo) .col:hover .car-ctrl button:hover {
         background: var(--cream);
         color: var(--band);
+    }
+}
+
+/* an opened story, read on a column that has turned dark: light text so it stays legible */
+@media (hover: hover) {
+    #chapters:not(.solo) .col:hover .body,
+    #chapters:not(.solo) .col:hover .body p,
+    #chapters:not(.solo) .col:hover .body li,
+    #chapters:not(.solo) .col:has(:focus-visible) .body,
+    #chapters:not(.solo) .col:has(:focus-visible) .body p,
+    #chapters:not(.solo) .col:has(:focus-visible) .body li {
+        color: var(--light);
+    }
+
+    #chapters:not(.solo) .col:hover .body .big,
+    #chapters:not(.solo) .col:has(:focus-visible) .body .big,
+    #chapters:not(.solo) .col:hover .body a,
+    #chapters:not(.solo) .col:has(:focus-visible) .body a {
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .body .tbd,
+    #chapters:not(.solo) .col:has(:focus-visible) .body .tbd {
+        color: var(--soft);
+    }
+}
+
+/* slide captions sit on the slide's own light background, so they keep dark text on a dark column */
+@media (hover: hover) {
+    #chapters:not(.solo) .col:hover .slide figcaption,
+    #chapters:not(.solo) .col:has(:focus-visible) .slide figcaption {
+        color: var(--text);
     }
 }
