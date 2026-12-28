@@ -125,7 +125,38 @@ const tbd = text => `<p class="tbd"><b>To write:</b> ${text}</p>`;
 const esc = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Pop-ups, keyed by name. title = heading, kicker = small line under it, body = HTML
+// Substacks: shown as pages torn out of the notebook (in the notebook pop-up).
+// Fill in each one: name, a short line about it, and its web address.
+const SUBSTACKS = [
+    { name: "The Education Economy", about: "Just some commentary on education :)", url: "https://substack.com/@educationeconomy" }
+];
+
+// the torn-page Substack links (used in the notebook and the laptop pop-ups)
+const substackPages = (heading = "A few pages make it out of the notebook&hellip;") => `
+    <p class="torn-head">${heading}</p>
+    <div class="torn">
+        ${SUBSTACKS.map((sub, i) => `
+            <a class="page" style="--tilt:${i % 2 ? 1.5 : -1.5}deg" ${sub.url ? `href="${sub.url}" target="_blank" rel="noopener"` : ""}>
+                <b>${esc(sub.name)}</b>
+                <span>${esc(sub.about)}</span>
+                <small>${sub.url ? "read on Substack &rarr;" : "link coming soon"}</small>
+            </a>`).join("")}
+    </div>`;
+
 const POPUPS = {
+    notebook: {
+        title: "Little black notebooks",
+        kicker: "I do all of my notes, writing, drafting and drawing in hundreds of these little black notebooks that I bring with me everywhere.",
+        body: () => substackPages()
+    },
+    pen: {
+        title: "Pilot G2",
+        kicker: "The only pen I will use."
+    },
+    hat: {
+        title: "My red hat",
+        kicker: "You will always find me in my red hat, which I crocheted. It's based on the traditional Norwegian protest hat."
+    },
     music: {
         title: "Albums I Love",
         kicker: "Currently loving UK Post-Punk, French Pop, Jazz, and New Wave.",
@@ -174,13 +205,14 @@ const POPUPS = {
         kicker: "Home base is Vancouver, Canada.",
         body: () => `
             <div class="route">LDN<i aria-hidden="true"></i>YVR</div>
-            <p>I am lucky to have had the opportunity to travel and live in so many different places. But now I am looking to get settled and working on community projects I care about! </p>`
+            <p>I like to work everywhere, and I am lucky to have lived and travelled in so many different places. But I am also excited to be moving back to North America and getting settled on a project I care about!</p>`
     },
     code: {
         title: "I love my computer!",
         kicker: "Honestly I love doing computer time, learning new things, and .",
         body: () => `
-            <p>The newest thing on my to do list. This is where I spend a lot of my time, and I am always learning new things.</p>`
+            <p>The newest thing on my to do list. This is where I spend a lot of my time, and I am always learning new things.</p>
+            ${substackPages("Some of what I write on here&hellip;")}`
     },
     read: {
         title: "Some Books I've Enjoyed",
@@ -209,22 +241,26 @@ const ITEMS = [
     { picture: "laptop",  popup: "code",   label: "laptop",             desktop: [22, 27, 24, -8],   phone: [32, 12, 54] },
     { picture: "airpods", popup: "music",  label: "music",              desktop: [49, 13, 10, 4],    phone: [78, 10, 24] },
     { picture: "cat",     popup: "cat",    label: "now spinning",       desktop: [66, 20, 9, 8],     phone: [80, 24, 24] },
-    { picture: "choc2",   popup: "snack",  label: "...i love chocolate...",             desktop: [91, 16, 7, -12],   phone: [88, 58, 14] },
+    { picture: "choc2",   popup: "snack",  label: "...i love chocolate...",             desktop: [96, 10, 4.5, -12],  phone: [93, 56, 10] },
     { picture: "bottle",  popup: "bike",   label: "bike packing",       desktop: [80, 45, 8.5, 14],  phone: [16, 33, 18] },
-    { picture: "choc1",   popup: "snack",  label: "mandatory chocolate",             desktop: [7, 44, 5, 10],     phone: [10, 52, 12] },
+    { picture: "choc1",   popup: "snack",  label: "mandatory chocolate",             desktop: [3.5, 40, 3.5, 10],  phone: [7, 50, 9] },
     { picture: "cloud",   popup: "todo",   label: "to do...",           desktop: [22, 53, 5, -4],    phone: [33, 62, 12] },
     { picture: "fish",    popup: "todo",   label: "recently I have loved driving fish",           desktop: [14, 68, 11, -6],   phone: [20, 72, 28] },
-    { picture: "choc3",   popup: "snack",  label: "chocolate always",             desktop: [31, 48, 5, 18],    phone: [48, 30, 11] },
+    { picture: "choc3",   popup: "snack",  label: "chocolate always",             desktop: [3.5, 60, 3.5, 18],  phone: [6, 62, 8] },
     { picture: "ticket",  popup: "travel", label: "boarding pass",      desktop: [34, 76, 7.5, -66], phone: [82, 43, 15] },
-    { picture: "choc4",   popup: "snack",  label: "...chocolate",             desktop: [64, 57, 3.5, 0],   phone: [60, 79, 8] },
+    { picture: "choc4",   popup: "snack",  label: "...chocolate",             desktop: [96.5, 72, 2.5, 0],  phone: [94, 74, 6] },
     { picture: "book",    popup: "read",   label: "reading",            desktop: [69, 74, 11, 10],   phone: [78, 71, 27] },
     { picture: "apple",   popup: "snack",  label: "Apples are the most tactical fruit",             desktop: [51, 86, 7.5, 12],  phone: [20, 90, 19] },
-    { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [59, 93, 2.6, 30],  phone: [44, 81, 7] },
-    { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [44, 90, 2.3, -40], phone: [51, 95, 6] },
+    { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [97, 93, 1.9, 30],   phone: [95, 86, 5] },
+    { picture: "almond",  popup: "snack",  label: "snacks",             desktop: [91, 96, 1.7, -40],  phone: [89, 96, 4.5] },
     { picture: "shoes",   popup: "move",   label: "running shoes",      desktop: [86, 80, 16, -4],   phone: [66, 90, 42] },
     { picture: "climbingshoes",                                          desktop: [35, 10, 11, 6],    phone: [62, 34, 20] },
     { picture: "wheel",   label: "ive had too many bikes stolen",         desktop: [8, 87, 10, 0],     phone: [48, 70, 22] },
-    { picture: "bikelights", label: "safety first",                      desktop: [93, 59, 7, -8],    phone: [73, 60, 13] }
+    { picture: "bikelights", label: "safety first",                      desktop: [93, 59, 7, -8],    phone: [73, 60, 13] },
+    // openPicture = a second picture it swaps to while its pop-up is open
+    { picture: "notebook", openPicture: "notebook-open", popup: "notebook", label: "my notebook", desktop: [37, 40, 11, -4], phone: [30, 43, 22] },
+    { picture: "pen",     popup: "pen",    label: "the only pen",       desktop: [55, 25, 5, 25],    phone: [92, 34, 9] },
+    { picture: "redhat",  popup: "hat",    label: "my red hat",         desktop: [77, 20, 9, -8],    phone: [62, 28, 14] }
 ];
 
 
@@ -252,7 +288,8 @@ itemsEl.innerHTML = ITEMS.map((item, i) => {
     return `
         <button type="button" class="item ${kind}" ${popupAttrs} ${labelAttrs} tabindex="-1"
             style="--i:${i}; --x:${x}; --y:${y}; --w:${w}; --r:${r}; --mx:${mx}; --my:${my}; --mw:${mw}">
-            <img src="${IMG}${item.picture}.webp" alt="" draggable="false">
+            <img src="${IMG}${item.picture}.webp" alt="" draggable="false"
+                ${item.openPicture ? `data-closed="${IMG}${item.picture}.webp" data-opened="${IMG}${item.openPicture}.webp"` : ""}>
         </button>`;
 }).join("");
 
@@ -278,9 +315,19 @@ bag.addEventListener("click", () => setOpen(!isOpen));
 
 // ---------- Pop-ups ----------
 
+// items with an openPicture (the notebook) swap to it while their pop-up is open
+function showOpened(item, opened) {
+    const img = item && item.querySelector("img[data-opened]");
+    if (!img) return;
+    img.src = opened ? img.dataset.opened : img.dataset.closed;
+    img.classList.toggle("is-open", opened);      // the open notebook is wider, so CSS stretches it
+}
+
 function openPop(item) {
     const card = POPUPS[item.dataset.popup];
+    if (lastItem !== item) showOpened(lastItem, false);
     lastItem = item;
+    showOpened(item, true);
     // body is optional: a pop-up can be just a title and kicker
     popContent.innerHTML = `<h2 id="pop-title">${card.title}</h2><p class="k">${card.kicker}</p>${card.body ? card.body() : ""}`;
     pop.hidden = false;
@@ -308,6 +355,7 @@ function openPop(item) {
 function closePop() {
     if (pop.hidden) return;
     pop.hidden = true;
+    showOpened(lastItem, false);
     if (lastItem && isOpen) lastItem.focus({ preventScroll: true });
 }
 

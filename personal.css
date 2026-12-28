@@ -175,6 +175,11 @@
     transition: transform 0.25s, filter 0.25s;
 }
 
+/* the open notebook is lying on its side, so it's about 1.8x wider than the closed one is tall */
+.item img.is-open {
+    width: calc(var(--w) * 1vw * 1.8);
+}
+
 .open .item {
     left: calc(var(--x) * 1%);
     top: calc(var(--y) * 1%);
@@ -556,6 +561,10 @@
         width: calc(var(--mw) * 1vw);
     }
 
+    .item img.is-open {
+        width: calc(var(--mw) * 1vw * 1.8);
+    }
+
     .open .item {
         left: calc(var(--mx) * 1%);
         top: calc(var(--my) * 1%);
@@ -584,4 +593,63 @@
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* ---------- Notebook pop-up: Substacks as torn-out pages ---------- */
+#pop .torn-head {
+    margin: 16px 0 10px;
+    color: var(--sage);
+    font: 400 22px / 1.2 'Shadows Into Light', cursive;
+}
+
+#pop .torn {
+    display: grid;
+    gap: 12px;
+}
+
+/* a page of lined notebook paper, slightly crooked */
+#pop .page {
+    display: block;
+    padding: 12px 14px 12px 34px;
+    background:
+        linear-gradient(90deg, transparent 22px, rgba(168, 34, 26, .45) 22px 23.5px, transparent 23.5px),
+        repeating-linear-gradient(transparent 0 21px, rgba(62, 68, 58, .18) 21px 22px),
+        var(--cream);
+    border-radius: 2px;
+    color: var(--text);
+    text-decoration: none;
+    transform: rotate(var(--tilt));
+    transition: transform .2s;
+    /* a ragged torn edge along the top */
+    clip-path: polygon(0 6px, 6% 0, 13% 5px, 21% 1px, 30% 6px, 39% 0, 48% 5px, 57% 1px, 66% 6px, 75% 0, 84% 5px, 93% 1px, 100% 5px, 100% 100%, 0 100%);
+}
+
+#pop a.page[href]:hover,
+#pop a.page[href]:focus-visible {
+    transform: rotate(0) scale(1.02);
+}
+
+#pop .page b {
+    display: block;
+    color: var(--ink);
+    font: 400 24px / 1.1 'Shadows Into Light', cursive;
+}
+
+#pop .page span {
+    display: block;
+    margin: 4px 0 6px;
+    font-size: 13px;
+    line-height: 22px;
+}
+
+#pop .page small {
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+#pop .page:not([href]) small {
+    color: var(--soft, #777);
+    text-decoration: none;
+    font-style: italic;
 }

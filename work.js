@@ -41,15 +41,17 @@ const ROLES = {
     learner: {
         name: "Learner + Researcher",
         where: "UCL & UBC",
-        soul: "Getting by is not how I believe innovative solutions form.",
-        stats: ["UCL Institute of Education", "UBC Resource Economics", "economics + systems"],
+        soul: "UCL Institute of Education<br>UBC Resource Economics",
+        // questions = grey text shown under the label boxes (<br> starts a new line)
+        questions: "What does it mean to be Educated?<br>What does it mean to be Intelligent?<br>What is the role of institutions?<br>How do we approach solutions as systems?",
+        stats: ["economy", "education", "technology"],
         // true = show "under construction" instead of this role's stories (they stay saved below).
         // Change to false to show them again.
         comingSoon: true
     },
     artist: {
         name: "Artist + Writer",
-        where: "Dry pastel",
+        where: "Dry pastel & ink pen",
         soul: "Made by hand, kept close.",
         // details = short points shown under the role, each a title (t) and text (d)
         details: [
@@ -267,6 +269,7 @@ chaptersEl.innerHTML = roleKeys.map(key => {
             ${r.link ? `<a class="role-link" href="${r.link.href}" target="_blank" rel="noopener">${r.link.text} &#8599;</a>` : ""}
             <p class="soul">${r.soul}</p>
             ${r.stats ? `<div class="stats">${r.stats.map(x => `<span class="stat">${esc(x)}</span>`).join("")}</div>` : ""}
+            ${r.questions ? `<p class="soul questions">${r.questions}</p>` : ""}
             ${r.details ? `<dl class="details">${r.details.map(x => `<div><dt>${x.t}</dt><dd>${x.d}</dd></div>`).join("")}</dl>` : ""}
             ${stories}
             ${r.process ? `<div class="process">

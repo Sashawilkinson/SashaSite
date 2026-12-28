@@ -180,7 +180,7 @@
 #chapters {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    padding: 34px 0 10px;
+    padding: 18px 0 10px;
     /* every column has a red rule on its left; shifting the grid left and
        clipping it hides the rule on whichever column starts a row */
     margin-left: -22px;
@@ -188,7 +188,9 @@
 }
 
 .col {
-    padding: 0 22px 30px;
+    padding: 16px 22px 30px;
+    border-radius: 4px;
+    transition: background-color .25s, color .25s;
     border-left: 3px solid var(--ink);
     margin-left: -3px;
 }
@@ -851,4 +853,85 @@
 
 #thread.in-progress::before {
     display: none;
+}
+
+/* grey questions sitting under the label boxes */
+.soul.questions {
+    margin: 4px 0 16px;
+}
+
+/* ---------- Hovering a column lights it up (all-roles view, with a mouse) ---------- */
+/* the column flips to the dark olive of the banners, with cream and sage text */
+@media (hover: hover) {
+    #chapters:not(.solo) .col:hover,
+    #chapters:not(.solo) .col:has(:focus-visible) {
+        background: var(--band);
+    }
+
+    #chapters:not(.solo) .col:hover h3,
+    #chapters:not(.solo) .col:has(:focus-visible) h3 {
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .where,
+    #chapters:not(.solo) .col:has(:focus-visible) .where {
+        color: var(--sage);
+    }
+
+    #chapters:not(.solo) .col:hover .soul,
+    #chapters:not(.solo) .col:has(:focus-visible) .soul,
+    #chapters:not(.solo) .col:hover .role-link,
+    #chapters:not(.solo) .col:has(:focus-visible) .role-link {
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .stat,
+    #chapters:not(.solo) .col:has(:focus-visible) .stat {
+        background: transparent;
+        border-color: var(--sage);
+        color: var(--sage);
+    }
+
+    #chapters:not(.solo) .col:hover .card > button,
+    #chapters:not(.solo) .col:has(:focus-visible) .card > button {
+        background: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .details dt,
+    #chapters:not(.solo) .col:has(:focus-visible) .details dt,
+    #chapters:not(.solo) .col:hover .process .nb-title,
+    #chapters:not(.solo) .col:has(:focus-visible) .process .nb-title {
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .details dd,
+    #chapters:not(.solo) .col:has(:focus-visible) .details dd,
+    #chapters:not(.solo) .col:hover .process,
+    #chapters:not(.solo) .col:has(:focus-visible) .process,
+    #chapters:not(.solo) .col:hover .carousel .count,
+    #chapters:not(.solo) .col:hover .slide figcaption,
+    #chapters:not(.solo) .col:hover .story-pic figcaption {
+        color: var(--light, #ecebe3);
+    }
+
+    #chapters:not(.solo) .col:hover .process,
+    #chapters:not(.solo) .col:has(:focus-visible) .process {
+        border-color: var(--sage);
+    }
+
+    #chapters:not(.solo) .col:hover .process a,
+    #chapters:not(.solo) .col:has(:focus-visible) .process a,
+    #chapters:not(.solo) .col:hover .role-link {
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .car-ctrl button {
+        border-color: var(--cream);
+        color: var(--cream);
+    }
+
+    #chapters:not(.solo) .col:hover .car-ctrl button:hover {
+        background: var(--cream);
+        color: var(--band);
+    }
 }
