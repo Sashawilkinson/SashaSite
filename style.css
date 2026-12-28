@@ -260,6 +260,14 @@ body {
 .connect {
     margin-top: 36px;
     color: var(--sage);
+    font-size: 13px;
+}
+
+/* on wider screens, email and LinkedIn stay on one line (on a phone there isn't room) */
+@media (min-width: 701px) {
+    .connect {
+        white-space: nowrap;
+    }
 }
 
 .connect a {
